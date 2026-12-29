@@ -616,6 +616,23 @@
     margin-top: auto;
   }
   .block.conflict { outline: 2.5px solid var(--danger); outline-offset: -1px; z-index: 4; }
+  .block.preview {
+    background: rgba(139, 92, 246, .22) !important;
+    border: 2px dashed #a78bfa !important;
+    border-left: 2px dashed #a78bfa !important;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, .16), 0 4px 16px rgba(124, 58, 237, .28) !important;
+    color: #edf0ff !important;
+    z-index: 8;
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  .block.preview.conflict {
+    background: rgba(239, 68, 68, .22) !important;
+    border-color: #f87171 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, .2), 0 4px 16px rgba(220, 38, 38, .28) !important;
+  }
   .block.tiny { padding: 2px 4px; }
   .block.tiny .broom, .block.tiny .bname { display: none; }
   .block.short .broom { display: none; }
@@ -1644,6 +1661,7 @@
   let sideFiltersOpen = false;
   let density = localStorage.getItem(DENSITY_KEY) === 'normal' ? 'normal' : 'compact';
   let isPrinting = false;
+  let previewGroup = null; // { code, gname } al pasar el cursor por un grupo
 
   // Filtros de la búsqueda general (panel lateral)
   const sideFilters = {
@@ -2089,7 +2107,19 @@
           </div>
           <div class="sess-list">${sessHtml || '<i style="color:var(--muted)">sin horario publicado</i>'}</div>
           ${profHtml(c.code, g.name)}`;
+        gdiv.onmouseenter = () => {
+          if (isSel) { if (previewGroup) { previewGroup = null; renderCalendar(); } return; }
+          previewGroup = { code: c.code, gname: g.name };
+          renderCalendar();
+        };
+        gdiv.onmouseleave = () => {
+          if (previewGroup && previewGroup.code === c.code && previewGroup.gname === g.name) {
+            previewGroup = null;
+            renderCalendar();
+          }
+        };
         gdiv.onclick = () => {
+          previewGroup = null;
           if (isSel) delete selection[c.code];
           else selection[c.code] = g.name;
           persist();
@@ -2150,6 +2180,23 @@
     const sessions = selectedSessions();
     const { bad, pairs } = findConflicts(sessions);
 
+    // Vista previa al pasar el cursor por un grupo en el panel lateral
+    let previewSessions = [];
+    let previewHasConflict = false;
+    if (!isPrinting && previewGroup && selection[previewGroup.code] !== previewGroup.gname) {
+      const pc = DATA.courses.find(c => c.code === previewGroup.code);
+      const pg = pc && pc.groups.find(g => g.name === previewGroup.gname);
+      if (pg && pg.sessions.length) {
+        const others = sessions.filter(s => s.code !== previewGroup.code);
+        previewSessions = pg.sessions.map(s => {
+          const startMin = toMin(s.start), endMin = toMin(s.end) + 1;
+          const clashes = others.some(o => o.dayIdx === s.dayIdx && startMin < o.endMin && o.startMin < endMin);
+          if (clashes) previewHasConflict = true;
+          return { code: pc.code, cname: pc.name, gname: pg.name, ...s, startMin, endMin, clashes };
+        });
+      }
+    }
+
     const bar = document.getElementById('conflictBar');
     if (pairs.length) {
       const msgs = pairs.map(([a, b]) =>
@@ -2161,7 +2208,7 @@
       bar.classList.remove('show');
     }
 
-    if (!sessions.length) {
+    if (!sessions.length && !previewSessions.length) {
       calCardEl.style.display = 'none';
       legendEl.classList.remove('show');
       emptyEl.style.display = 'block';
@@ -2170,11 +2217,12 @@
     emptyEl.style.display = 'none';
     calCardEl.style.display = 'block';
 
-    const showSunday = sessions.some(s => s.dayIdx === 6);
+    const allVisible = sessions.concat(previewSessions);
+    const showSunday = allVisible.some(s => s.dayIdx === 6);
     const nDays = showSunday ? 7 : 6;
     calEl.style.setProperty('--ndays', nDays);
 
-    const { startH, endH } = computeRange(sessions);
+    const { startH, endH } = computeRange(allVisible);
     const spanH = Math.max(1, endH - startH);
 
     const printHourH = Math.max(20, Math.min(44, Math.floor(460 / spanH)));
@@ -2246,6 +2294,21 @@
             <div class="bhead"><span>${esc(s.code)} · G.${esc(s.gname.split('-')[0])}</span><span class="btime">${esc(s.start)}</span></div>
             <div class="bname">${esc(s.cname)}</div>
             <div class="broom">${esc(s.room)}</div>
+          </div>`;
+      }
+
+      // Marco de vista previa al pasar el cursor por un grupo
+      for (const ps of previewSessions) {
+        if (ps.dayIdx !== d) continue;
+        const top = (ps.startMin - startH * 60) / 60 * hourH + 1;
+        const height = Math.max(18, (ps.endMin - ps.startMin) / 60 * hourH - 2);
+        const tiny = height < 28;
+        const short = !tiny && height < 52;
+        html += `<div class="block preview${ps.clashes ? ' conflict' : ''}${tiny ? ' tiny' : ''}${short ? ' short' : ''}"
+                   style="top:${top}px;height:${height}px;left:2px;right:2px">
+            <div class="bhead"><span>${ps.clashes ? '⚠ ' : ''}${esc(ps.code)} · G.${esc(ps.gname.split('-')[0])}</span><span class="btime">${esc(ps.start)}</span></div>
+            <div class="bname">${esc(ps.cname)}</div>
+            <div class="broom">${esc(ps.room)}</div>
           </div>`;
       }
       html += '</div>';
@@ -2814,6 +2877,9 @@
   }
 
   /* ---------- Eventos ---------- */
+  listEl.addEventListener('mouseleave', () => {
+    if (previewGroup) { previewGroup = null; renderCalendar(); }
+  });
   searchEl.addEventListener('input', renderList);
   tabAllEl.onclick = () => { filterMode = 'all'; renderList(); };
   tabWatchEl.onclick = () => { filterMode = 'watch'; renderList(); };
