@@ -1,0 +1,12 @@
+# PDFs y archivos crudos sueltos (no necesarios para la app web)
+*.pdf
+/sistemas 2026-*
+/sistemas 2027*
+/arte 2027*
+/contaduria*
+
+# Sistema operativo / editor / dependencias
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
