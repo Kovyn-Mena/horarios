@@ -83,6 +83,19 @@ const CAREERS = [
     histDir: 'carreras/electronica/historial',
     inlineInRegistry: true,
   },
+  {
+    id: 'derecho',
+    label: 'Derecho',
+    shortLabel: 'Derecho',
+    program: 'DERECHO',
+    storeKey: 'horario-upc-derecho-2027-1-temporal',
+    input: 'carreras/derecho/MATERIAS.txt',
+    jsonOut: 'carreras/derecho/horarios.json',
+    jsOut: 'carreras/derecho/horarios.js',
+    globalVar: 'HORARIOS_DERECHO',
+    histDir: 'carreras/derecho/historial',
+    inlineInRegistry: true,
+  },
 ];
 
 const sha256 = filePath => crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
