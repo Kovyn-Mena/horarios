@@ -70,6 +70,19 @@ const CAREERS = [
     histDir: 'carreras/ambiental/historial',
     inlineInRegistry: true,
   },
+  {
+    id: 'electronica',
+    label: 'Ingeniería Electrónica',
+    shortLabel: 'Electrónica',
+    program: 'INGENIERIA ELECTRONICA',
+    storeKey: 'horario-upc-electronica-2027-1-temporal',
+    input: 'carreras/electronica/MATERIAS.txt',
+    jsonOut: 'carreras/electronica/horarios.json',
+    jsOut: 'carreras/electronica/horarios.js',
+    globalVar: 'HORARIOS_ELECTRONICA',
+    histDir: 'carreras/electronica/historial',
+    inlineInRegistry: true,
+  },
 ];
 
 const sha256 = filePath => crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
