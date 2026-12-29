@@ -57,6 +57,19 @@ const CAREERS = [
     histDir: 'carreras/contaduria/historial',
     inlineInRegistry: true,
   },
+  {
+    id: 'ambiental',
+    label: 'Ingeniería Ambiental y Sanitaria',
+    shortLabel: 'Ambiental',
+    program: 'INGENIERIA AMBIENTAL Y SANITARIA',
+    storeKey: 'horario-upc-ambiental-2027-1-temporal',
+    input: 'carreras/ambiental/MATERIAS.txt',
+    jsonOut: 'carreras/ambiental/horarios.json',
+    jsOut: 'carreras/ambiental/horarios.js',
+    globalVar: 'HORARIOS_AMBIENTAL',
+    histDir: 'carreras/ambiental/historial',
+    inlineInRegistry: true,
+  },
 ];
 
 const sha256 = filePath => crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
