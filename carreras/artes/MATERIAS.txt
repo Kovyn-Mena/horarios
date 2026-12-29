@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<!--
+  ARCHIVO: registroAcademico/horarios/horariosPrograma/consultarHorarios/hor_chp_asi.jsp
+  @AUTOR: Grupo de desarrollo Plataforma - Universidad de Pamplona
+  FECHA DE CREACION: DD-MM-AAAA
+  APLICACIÃ“N: Academico - Academusoft 4.0
+  CASO DE USO: -
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html>
+<head>
+
+<title>
+Académico - Academusoft 4.0
+</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<link rel="stylesheet" href="/unicesar/academusoft/academicoEstudiante/vModern/css/estilo_001.css" type="text/css">
+<script language="javascript" src="/unicesar/academusoft/academicoEstudiante/vModern/jScripts/ventana.js" ></script>
+</head>
+
+<body>
+<form name="form1" id="form1" method="post">
+  <table width="100%" border="0" align="center" cellpadding="2" cellspacing="0" class="fondo_tabla">
+    <tr>
+      <td valign="top" height="17"><table width="100%" border="0" align="center" cellpadding="0" cellspacing="1"  class="tablenoborder">
+          <tr  align="center" class="fondo_celda_1">
+            <td height="20"  align="center" class="text_blanco">Consultar Horario por Programa</td>
+          </tr>
+          <tr>
+            <td height="42" align="center" valign="top"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr class="fondo_celda_2">
+                  <td width="67%" height="20"  align="center" class="text_negro">Unidad Regional </td>
+                  <td width="33%" align="center" class="text_negro">Pensum</td>
+                </tr>
+                <tr class="fondo_celda_3">
+                  <td width="67%" height="20" align="center"><span class="text_negro"></span>
+                    UNIVERSIDAD POPULAR DEL CESAR
+
+                  </td>
+                  <td width="33%" height="20" align="center"><span class="text_negro"></span>
+                    V-0308-LICART-D-02
+
+
+                  </td>
+                </tr>
+              </table>
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr class="fondo_celda_2">
+                  <td width="67%" align="center" class="text_negro">Programa</td>
+                  <td width="33%" align="center" class="text_negro">Período del Programa </td>
+                </tr>
+                <tr align="left" valign="middle" class="fondo_celda_3">
+                  <td width="67%" align="center" class="text_negro">
+                 LICENCIATURA EN ARTES
+
+                  </td>
+                  <td height="20" class="text_negro" align="center">
+                    2027
+-
+1
+
+
+                  </td>
+                </tr>
+              </table>
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr class="fondo_celda_2">
+                  <td width="33%" height="20"  align="center" class="text_negro">Metodología de Estudio</td>
+                  <td width="34%" align="center" class="text_negro">Nivel</td>
+                  <td width="33%" align="center" class="text_negro">Modalidad Educativa </td>
+                </tr>
+                <tr align="left" valign="middle" class="text_negro">
+                  <td width="33%" height="20"  align="center" class="text_negro">
+                     PRESENCIAL
+
+                  </td>
+                  <td width="34%" height="20"  align="center" class="text_negro">
+                    PREGRADO
+
+                    </td>
+                  <td width="33%" align="center">
+                    UNIVERSITARIA
+
+
+
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr height="20" class="fondo_celda_4">
+                  <td width="51%" align="center" class="text_negro" style="border:none"> NREF ::: El grupo no tiene asignado recurso físico en la clase  </td>
+                  <td width="49%" align="center" class="text_negro" style="border:none"> NDOC :: El grupo no tiene docente asignado</td>
+                </tr>
+              </table>
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr align="center" class="fondo_celda_3">
+                  <td width="100%" align="center" >
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tr class="fondo_celda_2">
+                        <td width="14%" align="center" class="text_negro" > Lunes</td>
+                        <td width="14%" height="20" align="center" class="text_negro" > Martes</td>
+                        <td width="16%" align="center" class="text_negro" > Miércoles</td>
+                        <td width="14%" align="center" class="text_negro" > Jueves</td>
+                        <td width="14%" align="center" class="text_negro" > Viernes</td>
+                        <td width="14%" height="20" align="center" class="text_negro" > Sábado</td>
+                        <td width="14%" height="20" align="center" class="text_negro" > Domingo</td>
+                      </tr>
+                    </table></td>
+                </tr>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR106 - HUMANIDADES - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                NDOC <br>
+                                07- BELLAS ARTES. <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                NDOC <br>
+                                07- BELLAS ARTES. <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR107 - CIUDADANIA ACTIVA - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                NDOC <br>
+                                19- BELLAS ARTES. <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                NDOC <br>
+                                20-BELLAS ARTES <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR108 - HISTORIA Y EPISTEMOL DE LA PEDAGOGIA - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                NDOC <br>
+                                20-BELLAS ARTES <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                NDOC <br>
+                                20-BELLAS ARTES <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                  NDOC <br>
+                                  13- BELLAS ARTES. <br>
+                                  08:00 - 09:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                  NDOC <br>
+                                  13- BELLAS ARTES. <br>
+                                  10:00 - 11:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR109 - HISTORIA DEL ARTE - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                NDOC <br>
+                                08- BELLAS ARTES. <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                NDOC <br>
+                                20-BELLAS ARTES <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                NDOC <br>
+                                19- BELLAS ARTES. <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                NDOC <br>
+                                20-BELLAS ARTES <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR110 - LENGUAJE CORPORAL - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                  NDOC <br>
+                                  17- LAB. DE TEATRO <br>
+                                  10:00 - 11:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                  NDOC <br>
+                                  17- LAB. DE TEATRO <br>
+                                  08:00 - 09:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR111 - SEMINARIO DEL FOLCLOR - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BELLAS ARTES <br>
+                                NDOC <br>
+                                08- BELLAS ARTES. <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-BELLAS ARTES <br>
+                                NDOC <br>
+                                20-BELLAS ARTES <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR206 - FORMACION CIUDADANA PARA LA PAZ - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                19- BELLAS ARTES. <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                13- BELLAS ARTES. <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR207 - INGLES I - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                19- BELLAS ARTES. <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                19- BELLAS ARTES. <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                  NDOC <br>
+                                  09- BELLAS ARTES. <br>
+                                  16:00 - 17:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                  NDOC <br>
+                                  07- BELLAS ARTES. <br>
+                                  14:00 - 15:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR208 - PSICOLOGIA GENERAL - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                08- BELLAS ARTES. <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                11- BELLAS ARTES. <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR209 - TEORIA INTEGRADA DE LA MUSICA I - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                07- BELLAS ARTES. <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                08- BELLAS ARTES. <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR210 - FUNDAMENTOS DEL DIBUJO - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                15- LAB. DE DIBUJO <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                15- LAB. DE DIBUJO <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                15- LAB. DE DIBUJO <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                15- LAB. DE DIBUJO <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR211 - TEORIA TEATRAL - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                  NDOC <br>
+                                  08- BELLAS ARTES. <br>
+                                  14:00 - 15:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                  NDOC <br>
+                                  17- LAB. DE TEATRO <br>
+                                  16:00 - 17:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR212 - RONDAS Y DANZAS ZOOMORFAS - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">AR305 - DANZAS FOLCLORICAS I - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                NDOC <br>
+                                16- LAB. DE DANZA <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01 <br>
+                                  NDOC <br>
+                                  16- LAB. DE DANZA <br>
+                                  08:00 - 09:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02 <br>
+                                  NDOC <br>
+                                  16- LAB. DE DANZA <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">UPC01 - CATEDRA UPECISTA - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 45-PRI DERECHO NOCHE <br>
+                                NDOC <br>
+                                SALA VIDEOCONFERENCI <br>
+                                20:00 - 21:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 51-PRI SOCIOLOGIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 63-PRI ELECTRONICA <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 33-CAMPUS VIRTUAL <br>
+                                NDOC <br>
+                                SALA VIDEOCONFERENCI <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 13-PRI TURISTICA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 28-PRI MATEMATICAS VIRTUAL <br>
+                                NDOC <br>
+                                SALA VIDEOCONFERENCI <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 59-PRI SOCIOLOGIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 23-PRI SISTEMAS VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 29-PRI MATEMATICAS VIRTUAL <br>
+                                NDOC <br>
+                                SALA VIDEOCONFERENCI <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 03-PRI ADMON NOCHE VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                19:00 - 20:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 14-PRI TURISTICA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 54-FISIOTERAPIA <br>
+                                NDOC <br>
+                                NREF <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 49-PRI DEPORTE VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 32-PRI DERECHO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 55-FISIOTERAPIA <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 10-PRI COMERCIO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                18:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-CAMPUS VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-CAMPUS VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 11-PRI COMERCIO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                18:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 04-PRI CONTADURIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 09-PRI ECONOMIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 34-PRI INSTRUMENTA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 12-PRI COMERCIO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                18:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 07-PRI ADMON VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 72-PRI ESPAÑOL VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 35-PRI INSTRUMENT VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 56-PRI SISTEMAS VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 05-PRI CONTADURIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 06-PRI ADMON VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 08-PRI ECONOMIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 73-PRI ESPAÑOL VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 53-PRI CONTADURIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 57-CONTADURIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 03-CAMPUS VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 62-DEPORTE <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 61-PRI COMERCIO <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 71- BANCO ING SISTEMAS <br>
+                                NDOC <br>
+                                NREF <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 64-PRI AGROINDUS <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : SEDE EL COPEY <br>
+                                NDOC <br>
+                                NREF <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 25-PRI AMBIENTAL VIRTUAL <br>
+                                  NDOC <br>
+                                  NREF <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 16-PRI AGROINDUS VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 37-PRI MICROBIOLOGIA VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  06:00 - 07:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 66-PRI NATURALES VIRTUAL <br>
+                                  NDOC <br>
+                                  SALA VIDEOCONFERENCI <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 27-PRI AMBIENTAL VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 60-PR ECONOMIA VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  06:00 - 07:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 24-PRI AMBIENTAL VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 36-PRI MICROBIOLOGIA VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  06:00 - 07:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 15-PRI AGROINDUS VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 26-PRI AMBIENTAL VIRTUAL <br>
+                                  NDOC <br>
+                                  NREF <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 67-PRI NATURALES VIRTUAL <br>
+                                  NDOC <br>
+                                  SALA VIDEOCONFERENCI <br>
+                                  12:00 - 13:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 70- PLATO ING SISTEMAS <br>
+                                  NDOC <br>
+                                  NREF <br>
+                                  08:00 - 09:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 46-PRI DERECHO VIRTUAL <br>
+                                  NDOC <br>
+                                  01-AULA-VIRTUALTECA <br>
+                                  08:00 - 09:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 22-PRI SISTEMAS VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 38-PRI SOCIOLOGIA VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                18:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 41-PRI PSICOLOGIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 65-PRI DERECHO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-PRI ADMON VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 20-PRI SISTEMAS VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 21-PRI SISTEMAS VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 48-PRI DEPORTE VIRTUAL <br>
+                                NDOC <br>
+                                SALA VIDEOCONFERENCI <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 05-CAMPUS VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                18:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 43-PRI DERECHO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 52-PRI CONTADURIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 39-PRI SOCIOLOGIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                18:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-PRI ADMON VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 42-PRI PSICOLOGIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 31-PRI ARTES VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 40-PRI SOCIOLOGIA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                18:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 18-PRI ELECTRONICA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 44-PRI DERECHO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 58-PRI AGROINDUS VITUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                12:00 - 13:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 17-PRI ELECTRONICA VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 30-PRI ARTES VIRTUAL <br>
+                                NDOC <br>
+                                NREF <br>
+                                10:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 47-PRI DERECHO VIRTUAL <br>
+                                NDOC <br>
+                                01-AULA-VIRTUALTECA <br>
+                                16:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                                Grupo : 19-PRI ELECTRONICA VIRTUAL <br>
+                                NDOC <br>
+                                SALA VIDEOCONFERENCI <br>
+                                06:00- 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+
+                <tr align="center" class="fondo_celda_4">
+                  <td width="100%" align="center" class="text_negro" colspan="7">UPC08 - ACTIVIDAD DEPORTIVA - Estado : ACTIVO</td>
+                </tr>
+
+                <tr class="fondo_celda_5">
+                  <td width="75%"valign="top">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+                      <td width="14%" class="text_negro" valign="top">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 14-BALONCESTO COLISEO UPC <br>
+                                NDOC <br>
+                                BALONCESTO <br>
+                                06:00 - 08:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 31-FUTBOL DE SALÓN COLISEO UPC <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                09:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 22-RUGBY CANCHA SOFTBOL <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 16-FUTBOL DE SALON COLISEO UPC <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                15:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 01-BALONCESTO COLISEO UPC <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 24-VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                09:00 - 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 11-FUTBOL DE SALON COLISEO UPC <br>
+                                NDOC <br>
+                                MICROFUTBOL <br>
+                                20:00 - 21:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 18- VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                15:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 28-VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                14:00 - 15:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 05-FUTBOL CANCHA LA VALLENATA <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                14:00 - 16:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 21-RUGBY CANCHA SOFTBOL <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 07-FUTBOL DE SALON COLISEO <br>
+                                NDOC <br>
+                                MICROFUTBOL <br>
+                                06:00 - 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 23-ATLETISMO  PARQUE LA VALLEN <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                15:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="16%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 08-VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                06:00 - 08:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 19-VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                15:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 26-VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                17:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 06-FUTBOL CANCHA LA VALLENATA <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                14:00 - 16:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 20-FUTBOL CANCHA LA VALLENATA <br>
+                                  NDOC <br>
+                                  CANCHA FUTBOL <br>
+                                  17:00 - 19:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 15-FUTBOL DE SALÓN COLISEO UPC <br>
+                                  NDOC <br>
+                                  MICROFUTBOL <br>
+                                  06:00 - 07:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 33-PRIMER SEMESTRE RUGBY <br>
+                                  NDOC <br>
+                                  P. LA VALLENATA <br>
+                                  06:00 - 07:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 10-VOLEIBOL COLISEO UPC <br>
+                                  NDOC <br>
+                                  P. LA VALLENATA <br>
+                                  09:00 - 11:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 29-VOLEIBOL COLISEO UPC <br>
+                                  NDOC <br>
+                                  CANCHA FUTBOL <br>
+                                  07:00 - 08:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 25-VOLEIBOL COLISEO UPC <br>
+                                  NDOC <br>
+                                  PARQUE LA VALLENATA <br>
+                                  06:00 - 08:59 <br>
+                                  01-02-2027 <br>
+                                  28-05-2027
+                                  </p>
+                                </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 17-FUTBOL DE SALON COLISEO UPC <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                15:00 - 17:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 12-FUTBOL CANCHA LA VALLENATA <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                17:00 - 19:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 02-NATACIÓN PISCINA <br>
+                                NDOC <br>
+                                PISCINAS <br>
+                                15:00 - 16:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 09-VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                P. LA VALLENATA <br>
+                                06:00 - 08:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 03-FUTBOL DE SALON COLISEO UPC <br>
+                                NDOC <br>
+                                MICROFUTBOL <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                              Grupo : 27-FUTBOL DE SALÓN COLISEO UPC <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                08:00 - 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                                Grupo : 04-FUTBOL DE SALON COLISEO UPC <br>
+                                NDOC <br>
+                                MICROFUTBOL <br>
+                                06:00- 08:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                                Grupo : 32-ESTUDIANTES COPEY <br>
+                                NDOC <br>
+                                NREF <br>
+                                06:00- 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                                Grupo : 13-ATLETISMO PARQUE LA VALLENA <br>
+                                NDOC <br>
+                                PARQUE LA VALLENATA <br>
+                                09:00- 11:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                                Grupo : 30-VOLEIBOL COLISEO UPC <br>
+                                NDOC <br>
+                                CANCHA FUTBOL <br>
+                                08:00- 09:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                                Grupo : 34- BANCO (MAGDALENA) <br>
+                                NDOC <br>
+                                NREF <br>
+                                06:00- 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                            <tr class="fondo_celda_3">
+                              <td width="100%" class="text_negro" align="center" style="border:none">
+                              <p>
+                                Grupo : 35-PLATO (MAGDALENA) <br>
+                                NDOC <br>
+                                NREF <br>
+                                06:00- 07:59 <br>
+                                01-02-2027 <br>
+                                28-05-2027
+                              </p>
+                              </td>
+                            </tr>
+
+                          </table></td>
+                        <td width="14%" class="text_negro" valign="top">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" class="tablenoborder">
+
+                          </table></td>
+                    </table></td>
+
+              </table></td>
+          </tr>
+        </table></td>
+    </tr>
+    <tr>
+      <td valign="top" height="21" class="fondo_celda_3" align="right"><input type="button" onClick="javascript:imprimirReporte('hor_chp_asi_imp.jsp');" value="Imprimir" name="btCon" id="btCon" /></td>
+    </tr>
+  </table>
+  <input type="hidden" name="FocusObjeto" value="OFF">
+</form>
+</body>
+<script language="JavaScript" src="/unicesar/academusoft/academicoEstudiante/vModern/jScripts/retrocesovModern.js"></script>
+<script language="javascript">
+
+  parent.destruirToolBar(parent.$("toolb_43"));
+  parent.jtool.addIcon( {id:"btn01", cnt:"toolb_43", code:'43', prt:false , url:'consultarHorario/cons_horar.jsp', img:"../../images_com/volver.png" , alt:"Volver" , title:"Volver"} );
+
+function keyVolver(){
+  var frm = document.forms['form1'];
+  frm.action = '../formulario/ind_hor_prg_ure.jsp';
+  frm.submit();
+}
+</script>
+
+
+</html>
+<!--
+  13-09-2019 @:Julio Enrique Cardales AcuÃ±a &: Modificacion()
+  07-12-2012    @: ANGELA PATRICIA ANAYA CASTAÃ‘EDA  &:se adapta a la vista moderna
+    13-03-2013    @: MARIO HARLEY PABÃ“N LIZCANO  &: CorrecciÃ³n de la presentaciÃ³n de la informaciÃ³n de los horarios para que salga correctamente.
+  13-09-2019 @:Duvan Leal Ropero &: Adaptado a Ambiente Estudiante
+-->
