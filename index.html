@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi Horario UPC">
+<meta name="description" content="Armador interactivo y generador automático de horarios para programas de la Universidad Popular del Cesar (UPC) 2027-1.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='18' width='36' height='32' rx='6' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M22 12v10M42 12v10M14 28h36' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Mi Horario · UPC 2027-1</title>
+<style>
+  :root {
+    --bg: #eef2f7;
+    --bg-grad: radial-gradient(circle at 12% 0%, #e0e7ff 0%, transparent 42%),
+               radial-gradient(circle at 88% 10%, #ccfbf1 0%, transparent 38%),
+               #eef2f7;
+    --panel: #ffffff;
+    --panel-soft: #f8fafc;
+    --border: #dbe3ee;
+    --border-strong: #c5d0e0;
+    --text: #0f172a;
+    --muted: #5b677c;
+    --accent: #2563eb;
+    --accent-indigo: #4f46e5;
+    --accent-soft: #eff6ff;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --ok: #059669;
+    --ok-bg: #ecfdf5;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+    --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, .12), 0 2px 6px rgba(15, 23, 42, .05);
+    --shadow-lg: 0 20px 50px -12px rgba(15, 23, 42, .28);
+    --radius: 12px;
+    --hour-h: 38px;
+    --mobile-nav-h: 0px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; height: 100vh; height: 100dvh; }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg-grad);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; background-clip: content-box; }
+
+  /* ---------- Encabezado ---------- */
+  header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(9px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 9px calc(14px + env(safe-area-inset-left));
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+    z-index: 20;
+    flex-shrink: 0;
+  }
+  header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2563eb 0%, #7c3aed 48%, #0d9488 100%);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .brand-text { min-width: 0; }
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, .28);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .period-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #ede9fe;
+    color: #5b21b6;
+    white-space: nowrap;
+  }
+  .brand .sub {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 340px;
+  }
+
+  .career-switch {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--panel-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px 8px 3px 10px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .career-switch label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .career-switch select {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 3px 2px;
+    max-width: 210px;
+    text-overflow: ellipsis;
+  }
+
+  header .spacer { flex: 1; min-width: 4px; }
+
+  .stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--panel-soft);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+    border-radius: 99px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .stat-pill b { color: var(--text); font-weight: 700; }
+
+  .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .seg {
+    display: inline-flex;
+    background: var(--panel-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    border-radius: 6px;
+    box-shadow: none;
+  }
+  .seg button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .08);
+  }
+
+  button {
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+    transition: background .12s, border-color .12s, transform .08s, filter .12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  button:hover { background: #f1f5f9; border-color: var(--border-strong); }
+  button:active { transform: translateY(1px); }
+  button.primary {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, .25);
+  }
+  button.primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #2563eb, #4f46e5); }
+  button.auto-btn {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(13, 148, 136, .24);
+  }
+  button.auto-btn:hover { filter: brightness(1.06); background: linear-gradient(135deg, #0d9488, #0284c7); }
+  button.danger-btn { color: var(--danger); }
+  button.danger-btn:hover { background: var(--danger-bg); border-color: var(--danger-border); }
+  button.sm { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
+
+  /* ---------- Aviso de choques ---------- */
+  #conflictBar {
+    display: none;
+    background: var(--danger-bg);
+    color: #b91c1c;
+    border-bottom: 1px solid var(--danger-border);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    flex-shrink: 0;
+  }
+  #conflictBar.show { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* ---------- Distribución principal ---------- */
+  main { flex: 1; display: flex; min-height: 0; min-width: 0; overflow: hidden; }
+
+  /* ---------- Panel lateral ---------- */
+  aside {
+    width: 344px;
+    min-width: 280px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex-shrink: 0;
+  }
+  .sidebar-top {
+    padding: 10px 11px 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .search-wrap { position: relative; }
+  .search-wrap svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-wrap input, .mini-search {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 10px 7px 32px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .mini-search { padding-left: 10px; font-size: 12.5px; }
+  .search-wrap input:focus, .mini-search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+  }
+  .filter-tabs { display: flex; gap: 5px; }
+  .filter-tab {
+    flex: 1;
+    justify-content: center;
+    font-size: 11.5px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+  }
+  .filter-tab:hover { background: #e8edf5; color: var(--text); }
+  .filter-tab.active {
+    background: var(--panel);
+    border-color: var(--border);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  #courseList { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .list-empty {
+    padding: 32px 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .course { border-bottom: 1px solid #edf2f7; }
+  .course-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .12s;
+    min-width: 0;
+  }
+  .course-head:hover { background: #f8fafc; }
+  .course.has-sel .course-head { background: #fafcff; }
+  .course-meta { flex: 1; min-width: 0; }
+  .course-head .code {
+    display: inline-block;
+    font-size: 10px;
+    color: #475569;
+    background: #eef2f6;
+    font-weight: 700;
+    letter-spacing: .04em;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-bottom: 2px;
+  }
+  .course-head .cname {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .course-head .badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #eef2f6;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .course-head .badge.sel { background: var(--sel-color, var(--accent)); color: #fff; }
+  .course-head .chev { color: #94a3b8; font-size: 10px; transition: transform .15s; flex-shrink: 0; }
+  .course.open .chev { transform: rotate(90deg); color: var(--text); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+
+  .groups { display: none; padding: 2px 10px 10px; background: #fafcff; }
+  .course.open .groups { display: block; }
+  .group {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 9px;
+    margin-top: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    background: var(--panel);
+    transition: border-color .12s, box-shadow .12s, background .12s;
+    min-width: 0;
+  }
+  .group:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+  .group.selected {
+    border-color: var(--gcolor, var(--accent));
+    background: var(--gbg, #eff6ff);
+    box-shadow: inset 3px 0 0 var(--gcolor, var(--accent));
+  }
+  .group.conflict { border-color: #fca5a5; background: var(--danger-bg); }
+  .group.selected.conflict { outline: 2px solid var(--danger); }
+
+  .group .gname {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .group .gname-txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .group .warn {
+    color: var(--danger);
+    background: #fee2e2;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sess-list { display: flex; flex-direction: column; gap: 3px; }
+  .sess-row {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    color: #475569;
+    font-size: 11.5px;
+    line-height: 1.3;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .day-chip {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    min-width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .sess-room { color: #64748b; min-width: 0; overflow-wrap: anywhere; }
+
+  .group .prof {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+  }
+  .group .prof b { color: var(--text); font-weight: 700; }
+  .prof-pct {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 99px;
+    margin-left: 3px;
+    background: #e0f2fe;
+    color: #0369a1;
+    white-space: nowrap;
+  }
+  .prof-pct.high { background: #dcfce7; color: #166534; }
+  .prof-pct.low { background: #fef3c7; color: #92400e; }
+  .prof-alt { display: block; opacity: .9; font-size: 10.5px; margin-top: 2px; }
+
+  /* ---------- Grilla del horario ---------- */
+  #calWrap {
+    flex: 1;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .cal-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #calendar {
+    display: grid;
+    grid-template-columns: 48px repeat(var(--ndays, 6), minmax(108px, 1fr));
+    background: var(--panel);
+    min-width: 680px;
+  }
+  .cal-corner, .cal-dayhead {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid #e7edf5;
+    padding: 7px 4px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: .01em;
+  }
+  .cal-corner { left: 0; z-index: 7; }
+  .cal-dayhead:last-child { border-right: none; }
+  .cal-dayhead .dcount { font-size: 10px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+
+  .cal-times {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    border-right: 1px solid var(--border);
+    background: #fafcff;
+  }
+  .cal-times .tlabel {
+    position: absolute;
+    right: 6px;
+    transform: translateY(-50%);
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .cal-times .tlabel.edge-top { transform: translateY(2px); }
+  .cal-times .tlabel.edge-bot { transform: translateY(-100%); }
+
+  .cal-day {
+    position: relative;
+    border-right: 1px solid #e7edf5;
+    background: linear-gradient(180deg, rgba(248,250,252,.35) 0%, #fff 100%);
+    min-width: 0;
+  }
+  .cal-day:last-child { border-right: none; }
+  .hline {
+    position: absolute;
+    left: 0; right: 0;
+    border-top: 1px solid #eef2f7;
+    pointer-events: none;
+  }
+  .hline.half { border-top-style: dashed; border-top-color: #f3f6fa; }
+
+  .block {
+    position: absolute;
+    border-radius: 7px;
+    padding: 3px 5px;
+    font-size: 10.5px;
+    line-height: 1.22;
+    color: #fff;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .16), inset 0 1px 0 rgba(255,255,255,.22);
+    border-left: 3px solid rgba(255,255,255,.55);
+    cursor: pointer;
+    transition: transform .1s, box-shadow .1s, filter .1s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+  .block:hover {
+    z-index: 6;
+    filter: brightness(1.06);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, .24);
+    transform: translateY(-1px);
+  }
+  .block .bhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 3px;
+    font-weight: 800;
+    font-size: 10.2px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .block .bhead > span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .block .bhead .btime { font-size: 9.2px; font-weight: 600; opacity: .92; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .block .bname {
+    font-weight: 600;
+    font-size: 9.8px;
+    opacity: .96;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .block .broom {
+    font-size: 9.2px;
+    opacity: .88;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: auto;
+  }
+  .block.conflict { outline: 2.5px solid var(--danger); outline-offset: -1px; z-index: 4; }
+  .block.tiny { padding: 2px 4px; }
+  .block.tiny .broom, .block.tiny .bname { display: none; }
+  .block.short .broom { display: none; }
+  .block.short .bname { -webkit-line-clamp: 1; }
+  .block.narrow .btime { display: none; }
+
+  /* ---------- Leyenda compacta ---------- */
+  #legend {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    box-shadow: var(--shadow-sm);
+  }
+  #legend.show { display: flex; }
+  .leg-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--text);
+    max-width: 100%;
+    min-width: 0;
+  }
+  .leg-item > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .leg-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+  .leg-item .leg-prof { color: var(--muted); font-size: 10px; }
+
+  /* ---------- Estado vacío ---------- */
+  #emptyMsg {
+    margin: auto;
+    max-width: 440px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.6;
+    box-shadow: var(--shadow-md);
+  }
+  #emptyMsg .empty-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, #eff6ff, #ede9fe);
+    color: #4f46e5;
+    display: grid;
+    place-items: center;
+  }
+  #emptyMsg h2 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
+  #emptyMsg .empty-cta { margin-top: 14px; }
+
+  /* ---------- Modal Auto-armado ---------- */
+  #autoModal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(15, 23, 42, .48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+  }
+  #autoModal.show { display: flex; }
+
+  .auto-sheet {
+    width: min(1080px, 100%);
+    height: min(86vh, 760px);
+    height: min(86dvh, 760px);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .auto-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, #f8fafc, #f0f9ff);
+    flex-shrink: 0;
+  }
+  .auto-head .ai {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: #fff; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .auto-head h2 { font-size: 15px; font-weight: 800; line-height: 1.15; }
+  .auto-head p { font-size: 11.5px; color: var(--muted); }
+  .auto-head .spacer { flex: 1; }
+
+  .auto-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .auto-filters {
+    border-right: 1px solid var(--border);
+    background: var(--panel-soft);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .af-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .af-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .af-actions { display: flex; gap: 4px; }
+  .af-checklist {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+  }
+  .af-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11.5px;
+    line-height: 1.28;
+    min-width: 0;
+  }
+  .af-check:hover { background: #f1f5f9; }
+  .af-check input { margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); width: 15px; height: 15px; }
+  .af-check span { min-width: 0; overflow-wrap: anywhere; }
+  .af-check b { color: #334155; }
+  .af-check .af-cnt { color: var(--muted); font-size: 10.5px; }
+
+  .day-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .day-pill {
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-pill.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .af-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .af-row select {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 7px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+  }
+  .af-switch {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .af-switch input { width: 15px; height: 15px; accent-color: var(--accent); }
+  .af-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  .auto-footer {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .auto-footer .af-summary { font-size: 12px; color: var(--muted); flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+  .auto-results {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f4f7fb;
+    min-width: 0;
+  }
+  .res-empty {
+    margin: auto;
+    max-width: 400px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 20px;
+    background: #fff;
+    border: 1px dashed var(--border-strong);
+    border-radius: 12px;
+  }
+  .res-empty h3 { color: var(--text); font-size: 14.5px; margin-bottom: 6px; }
+  .res-empty ul { text-align: left; margin-top: 8px; padding-left: 18px; font-size: 12px; }
+  .res-empty.err { border-color: #fca5a5; background: var(--danger-bg); color: #991b1b; }
+  .res-empty.err h3 { color: #b91c1c; }
+
+  .res-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .res-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .res-rank {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .res-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .res-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .res-badge.bad { background: var(--danger-bg); color: var(--danger); }
+  .res-top .spacer { flex: 1; }
+
+  .mini-week {
+    display: grid;
+    grid-template-columns: repeat(var(--mw-days, 6), minmax(0, 1fr));
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px;
+  }
+  .mw-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mw-head { font-size: 9px; font-weight: 800; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .mw-track {
+    position: relative;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #eef2f7;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .mw-blk {
+    position: absolute;
+    left: 2px; right: 2px;
+    border-radius: 2px;
+    opacity: .92;
+  }
+
+  .res-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 5px;
+  }
+  .res-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 1.3;
+    padding: 4px 6px;
+    border-radius: 7px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    min-width: 0;
+  }
+  .res-row > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .res-row .rp { color: var(--muted); display: block; font-size: 10px; }
+
+  /* ---------- Navegación inferior en móvil ---------- */
+  #mobileNav { display: none; }
+
+  /* ---------- Impresión / PDF horizontal, compacto y colorido ---------- */
+  @page { size: landscape; margin: 7mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+    aside, .no-print, #conflictBar, #autoModal, #mobileNav { display: none !important; }
+    header {
+      box-shadow: none !important;
+      border: 1px solid #dbe3ee !important;
+      border-radius: 8px !important;
+      padding: 6px 12px !important;
+      margin-bottom: 6px !important;
+      background: #f8fafc !important;
+    }
+    header::before { border-radius: 8px 8px 0 0; }
+    .brand-icon { width: 26px; height: 26px; border-radius: 7px; box-shadow: none; }
+    .brand h1 { font-size: 13.5px; }
+    .brand .sub { font-size: 10.5px; max-width: none; }
+    .print-stats { display: inline-flex !important; }
+
+    main { display: block !important; overflow: visible !important; }
+    #calWrap { padding: 0 !important; overflow: visible !important; gap: 6px !important; }
+    .cal-card {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      overflow: visible !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    #calendar { min-width: 0 !important; grid-template-columns: 42px repeat(var(--ndays, 6), 1fr) !important; }
+    .cal-corner, .cal-dayhead, .cal-times { position: static !important; }
+    .cal-corner, .cal-dayhead {
+      padding: 5px 3px !important;
+      font-size: 10.5px !important;
+      background: #e8eef7 !important;
+      color: #0f172a !important;
+    }
+    .cal-day { background: #fff !important; }
+    .hline { border-top-color: #e2e8f0 !important; }
+    .block {
+      box-shadow: none !important;
+      border: 1px solid rgba(0, 0, 0, .14) !important;
+      border-left: 3px solid rgba(0, 0, 0, .28) !important;
+      border-radius: 5px !important;
+      padding: 2px 4px !important;
+    }
+    .block .bhead { font-size: 9px !important; }
+    .block .bhead .btime { font-size: 8px !important; opacity: 1 !important; }
+    .block .bname { font-size: 8.2px !important; opacity: 1 !important; }
+    .block .broom { font-size: 7.6px !important; opacity: .95 !important; }
+
+    #legend.show {
+      padding: 5px 8px !important;
+      gap: 4px !important;
+      box-shadow: none !important;
+      border-radius: 7px !important;
+      background: #f8fafc !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .leg-item { padding: 2px 6px !important; font-size: 8.3px !important; background: #fff !important; border-color: #cbd5e1 !important; }
+    .leg-item .leg-prof { font-size: 7.6px !important; }
+  }
+  .print-stats { display: none; }
+
+  /* ---------- Responsive móvil (Android / iPhone) ---------- */
+  @media (max-width: 860px) {
+    :root { --mobile-nav-h: 58px; }
+    header { gap: 8px; padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left)); }
+    .brand { flex: 1 1 auto; }
+    .brand h1 { font-size: 14.5px; }
+    .brand .sub { max-width: 58vw; font-size: 10.5px; }
+    .brand-icon { width: 30px; height: 30px; }
+    .career-switch { flex: 1 1 100%; order: 3; justify-content: space-between; }
+    .career-switch select { font-size: 16px; max-width: none; flex: 1; text-align: right; }
+    header .spacer { display: none; }
+    header .stats { display: none; }
+    header .controls { order: 4; width: 100%; justify-content: space-between; }
+    header .controls .auto-btn { display: none; } /* vive en la barra inferior en móvil */
+    .controls button { flex: 1; min-height: 36px; font-size: 12px; padding: 6px 8px; }
+    .controls .seg { flex: 1.2; }
+    .controls .seg button { flex: 1; padding: 5px 6px; font-size: 11.5px; }
+
+    /* Evita zoom automático de iOS Safari en inputs/selects */
+    .search-wrap input, .mini-search, .af-row select { font-size: 16px; }
+
+    main { position: relative; }
+    aside { width: 100%; min-width: 0; border-right: none; display: none; }
+    #calWrap { width: 100%; padding: 10px 10px 16px; display: none; }
+    body[data-mobile-view="courses"] aside { display: flex; }
+    body[data-mobile-view="calendar"] #calWrap { display: flex; }
+
+    #calendar { grid-template-columns: 44px repeat(var(--ndays, 6), minmax(98px, 1fr)); min-width: 632px; }
+    .course-head { padding: 11px 12px; }
+    .group { padding: 10px 10px; }
+
+    #mobileNav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, .06);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+    #mobileNav button {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+    }
+    #mobileNav button.active { color: var(--accent); background: rgba(37, 99, 235, .06); }
+    #mobileNav button .mnav-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 9.5px;
+      padding: 0 5px;
+      border-radius: 99px;
+      margin-left: 2px;
+    }
+
+    /* Modal Auto-armado a pantalla completa en móvil */
+    #autoModal { padding: 0; }
+    .auto-sheet { width: 100%; height: 100%; border-radius: 0; border: none; }
+    .auto-head { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; }
+    .auto-body { grid-template-columns: 1fr; overflow-y: auto; }
+    .auto-filters { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .auto-results { overflow: visible; }
+    .auto-footer { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .res-list { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Filtros y pin en búsqueda general ---------- */
+  .side-actions-row { display: flex; align-items: center; gap: 5px; }
+  .filter-toggle {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: var(--panel);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .filter-toggle.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .fbadge {
+    display: inline-block;
+    min-width: 15px;
+    height: 15px;
+    line-height: 15px;
+    text-align: center;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+  .side-filters {
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 9px;
+    font-size: 11.5px;
+  }
+  .side-filters.show { display: flex; }
+  .sf-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    color: var(--muted);
+  }
+  .sf-row select {
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 6px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .sf-row select.sf-wide { flex: 1; min-width: 120px; width: 100%; }
+  .sf-summary {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    color: #334155;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 7px;
+    padding: 4px 8px;
+  }
+  .sf-summary.show { display: flex; }
+  .sf-summary button { padding: 2px 6px; font-size: 10.5px; border-radius: 5px; }
+
+  .pin-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 3px 4px;
+    font-size: 15px;
+    line-height: 1;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .pin-btn:hover { background: #f1f5f9; color: #f59e0b; border: none; }
+  .pin-btn.pinned { color: #f59e0b; }
+
+  .group.pref-match { border-color: #86efac; background: #f0fdf4; }
+  .group.selected.pref-match { border-color: var(--gcolor, var(--accent)); background: var(--gbg, #eff6ff); }
+  .pref-star-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #166534;
+    background: #dcfce7;
+    padding: 1px 6px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  /* ---------- Priorizar profesor por materia (Auto-armado) ---------- */
+  .pref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 190px;
+    overflow-y: auto;
+  }
+  .pref-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 7px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    min-width: 0;
+  }
+  .pref-item-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .pref-item select {
+    width: 100%;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 6px;
+    min-width: 0;
+  }
+  .res-badge.star { background: #fef3c7; color: #92400e; }
+  .res-row.pref { background: #f0fdf4; border-color: #bbf7d0; }
+
+  @media (max-width: 860px) {
+    .sf-row select, .pref-item select { font-size: 16px; }
+  }
+</style>
+</head>
+<body data-mobile-view="courses">
+
+<header>
+  <div class="brand">
+    <div class="brand-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Mi Horario <span class="period-pill" id="periodPill"></span></h1>
+      <div class="sub" id="subTitle"></div>
+    </div>
+  </div>
+
+  <div class="career-switch no-print" title="Cambiar carrera">
+    <label for="careerSelect">Carrera</label>
+    <select id="careerSelect"></select>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="stats print-stats" id="statsPrint"></div>
+  <div class="stats no-print" id="stats"></div>
+
+  <div class="controls no-print">
+    <button class="auto-btn" id="btnAuto" type="button" title="Generar combinaciones automáticas con filtros">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l1.9 4.9L19 9.8l-4.2 3.1L16.2 18 12 15.1 7.8 18l1.4-5.1L5 9.8l5.1-1.9L12 3z"></path>
+      </svg>
+      Auto-armar
+    </button>
+    <div class="seg" title="Densidad de la grilla">
+      <button id="btnCompact" type="button" class="active">Compacto</button>
+      <button id="btnNormal" type="button">Normal</button>
+    </div>
+    <button class="danger-btn" id="btnClear" type="button">Limpiar</button>
+    <button class="primary" id="btnPrint" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      PDF
+    </button>
+  </div>
+</header>
+
+<div id="conflictBar"></div>
+
+<main>
+  <aside class="no-print">
+    <div class="sidebar-top">
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search" type="text" placeholder="Buscar materia, código o profesor..." autocomplete="off">
+      </div>
+      <div class="side-actions-row">
+        <div class="filter-tabs" style="flex:1;min-width:0">
+          <button id="tabAll" type="button" class="filter-tab active">Todas</button>
+          <button id="tabWatch" type="button" class="filter-tab" title="Materias marcadas con ★ para armar manualmente">★ Ver (0)</button>
+          <button id="tabSel" type="button" class="filter-tab">Elegidas (0)</button>
+        </div>
+        <button id="btnSideFilter" type="button" class="filter-toggle" title="Filtrar grupos por días, horas, choques o profesores">
+          Filtros <span id="sideFilterBadge" class="fbadge" style="display:none">0</span>
+        </button>
+      </div>
+      <div id="sideFiltersPanel" class="side-filters">
+        <div class="sf-row" style="justify-content:space-between">
+          <span style="font-weight:700;color:var(--text)">Días permitidos</span>
+          <button type="button" class="sm" id="sfClearBtn">Limpiar filtros</button>
+        </div>
+        <div id="sfDays" class="day-pills"></div>
+        <div class="sf-row">
+          <span>De</span>
+          <select id="sfStartH"></select>
+          <span>a</span>
+          <select id="sfEndH"></select>
+        </div>
+        <label class="af-switch" style="font-size:11.5px">
+          <input type="checkbox" id="sfNoConflict">
+          <span>Solo grupos sin choques con lo elegido</span>
+        </label>
+        <div id="sfProfWrap" style="display:flex;flex-direction:column;gap:5px">
+          <div class="sf-row">
+            <span style="min-width:52px">Solo prof.</span>
+            <select id="sfOnlyProf" class="sf-wide"></select>
+          </div>
+          <div class="sf-row">
+            <span style="min-width:52px">Excluir</span>
+            <select id="sfExclProf" class="sf-wide"></select>
+          </div>
+        </div>
+      </div>
+      <div id="sfSummary" class="sf-summary">
+        <span id="sfSummaryText"></span>
+        <button type="button" id="sfResetInline">Quitar</button>
+      </div>
+    </div>
+    <div id="courseList"></div>
+  </aside>
+
+  <div id="calWrap">
+    <div id="emptyMsg">
+      <div class="empty-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+        </svg>
+      </div>
+      <h2>Arma tu horario semanal</h2>
+      Selecciona materias en la lista o usa el generador automático para encontrar combinaciones sin choques según tus días, horas y profesores.
+      <div class="empty-cta">
+        <button class="auto-btn" id="btnAutoEmpty" type="button">Probar auto-armado</button>
+      </div>
+    </div>
+    <div class="cal-card" id="calCard" style="display:none">
+      <div id="calendar"></div>
+    </div>
+    <div id="legend"></div>
+  </div>
+</main>
+
+<nav id="mobileNav" class="no-print" aria-label="Navegación">
+  <button id="mnavCourses" type="button" class="active">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>
+      <line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+    </svg>
+    <span>Materias</span>
+  </button>
+  <button id="mnavCalendar" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+    </svg>
+    <span id="mnavCalLabel">Horario</span>
+  </button>
+  <button id="mnavAuto" type="button">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 4.9L19 9.8l-4.2 3.1L16.2 18 12 15.1 7.8 18l1.4-5.1L5 9.8l5.1-1.9L12 3z"></path>
+    </svg>
+    <span>Auto-armar</span>
+  </button>
+</nav>
+
+<!-- Modal Generador Automático -->
+<div id="autoModal" role="dialog" aria-modal="true" aria-labelledby="autoTitle">
+  <div class="auto-sheet">
+    <div class="auto-head">
+      <div class="ai" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 4.9L19 9.8l-4.2 3.1L16.2 18 12 15.1 7.8 18l1.4-5.1L5 9.8l5.1-1.9L12 3z"></path>
+        </svg>
+      </div>
+      <div>
+        <h2 id="autoTitle">Auto-armado de horario</h2>
+        <p id="autoSub">Filtra materias, días, horas y docentes para generar combinaciones listas.</p>
+      </div>
+      <div class="spacer"></div>
+      <button id="btnAutoClose" type="button" class="sm" aria-label="Cerrar">✕ Cerrar</button>
+    </div>
+
+    <div class="auto-body">
+      <div class="auto-filters">
+        <!-- Materias -->
+        <div class="af-card">
+          <div class="af-title">
+            <span>1. Materias <span id="autoCourseCount" class="af-cnt">(0)</span></span>
+            <span class="af-actions">
+              <button type="button" class="sm" id="autoUseWatch" title="Usar materias marcadas con ★">★ Ver</button>
+              <button type="button" class="sm" id="autoUseSelected" title="Usar materias ya puestas en el horario">Elegidas</button>
+              <button type="button" class="sm" id="autoClearCourses">Limpiar</button>
+            </span>
+          </div>
+          <input id="autoCourseSearch" class="mini-search" type="text" placeholder="Filtrar materia o código..." autocomplete="off">
+          <div id="autoCourseList" class="af-checklist"></div>
+        </div>
+
+        <!-- Días y horas -->
+        <div class="af-card">
+          <div class="af-title"><span>2. Días y franja horaria</span></div>
+          <div id="autoDayPills" class="day-pills"></div>
+          <div class="af-row">
+            <span>Desde</span>
+            <select id="autoStartH"></select>
+            <span>hasta</span>
+            <select id="autoEndH"></select>
+          </div>
+          <label class="af-switch">
+            <input type="checkbox" id="autoBlockToggle">
+            <span>Bloquear franja (ej. almuerzo o trabajo)</span>
+          </label>
+          <div class="af-row" id="autoBlockRow" style="display:none">
+            <span>Sin clases de</span>
+            <select id="autoBlockFrom"></select>
+            <span>a</span>
+            <select id="autoBlockTo"></select>
+          </div>
+        </div>
+
+        <!-- Preferencias -->
+        <div class="af-card">
+          <div class="af-title"><span>3. Reglas y prioridad</span></div>
+          <label class="af-switch">
+            <input type="checkbox" id="autoNoConflict" checked>
+            <span>Evitar choques de horario</span>
+          </label>
+          <div class="af-row">
+            <span>Priorizar</span>
+            <select id="autoSort" style="flex:1;min-width:160px">
+              <option value="gaps">Más compacto (menos huecos)</option>
+              <option value="days">Menos días en campus</option>
+              <option value="early">Terminar más temprano</option>
+              <option value="late">Entrar más tarde</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Priorizar profesor por materia -->
+        <div class="af-card">
+          <div class="af-title">
+            <span>4. Profesor deseado por materia <span id="autoPrefCount" class="af-cnt">(0)</span></span>
+            <span class="af-actions">
+              <button type="button" class="sm" id="autoClearPrefs">Limpiar</button>
+            </span>
+          </div>
+          <div id="autoPrefWrap">
+            <label class="af-switch" style="font-size:11.5px;margin-bottom:6px">
+              <input type="checkbox" id="autoPrefStrict">
+              <span>Obligatorio (solo grupos con ese profesor)</span>
+            </label>
+            <div id="autoPrefList" class="pref-list"></div>
+            <div class="af-note" style="margin-top:5px">Si no marcas <b>Obligatorio</b>, se priorizan arriba las combinaciones con ese profesor y si no hay solución sin choques se muestran alternativas.</div>
+          </div>
+          <div id="autoPrefNone" class="af-note" style="display:none">
+            Selecciona materias con docentes publicados o historial para elegir un profesor específico por materia.
+          </div>
+        </div>
+
+        <!-- Excluir profesores -->
+        <div class="af-card">
+          <div class="af-title">
+            <span>5. Excluir profesores <span id="autoExclCount" class="af-cnt">(0)</span></span>
+            <span class="af-actions">
+              <button type="button" class="sm" id="autoClearProfs">Limpiar</button>
+            </span>
+          </div>
+          <div id="autoProfWrap">
+            <input id="autoProfSearch" class="mini-search" type="text" placeholder="Buscar profesor o C.C...." autocomplete="off" style="margin-bottom:6px">
+            <div id="autoProfList" class="af-checklist"></div>
+            <div class="af-note" style="margin-top:5px">Excluye grupos donde el docente aparezca como publicado o probable.</div>
+          </div>
+          <div id="autoProfNone" class="af-note" style="display:none">
+            Esta carrera aún no tiene docentes publicados ni historial cargado. En cuanto se suban, aparecerán aquí para excluirlos.
+          </div>
+        </div>
+      </div>
+
+      <div class="auto-results" id="autoResults">
+        <div class="res-empty">
+          <h3>Listo para combinar</h3>
+          Marca tus materias, ajusta los días/horas o excluye profesores si lo necesitas y pulsa <b>Generar combinaciones</b>.
+        </div>
+      </div>
+    </div>
+
+    <div class="auto-footer">
+      <div class="af-summary" id="autoSummary">Elige al menos una materia para empezar.</div>
+      <button id="btnAutoRun" type="button" class="auto-btn">Generar combinaciones</button>
+    </div>
+  </div>
+</div>
+
+<script src="horarios.js"></script>
+<script src="docentes.js"></script>
+<script src="carreras.js"></script>
+<script>
+(() => {
+  const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const DAY_ABBR = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+  const PALETTE = [
+    '#2563eb', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2',
+    '#dc2626', '#4f46e5', '#0d9488', '#ea580c', '#65a30d', '#be185d',
+  ];
+  const ABS_MIN_H = 6, ABS_MAX_H = 22;
+  const ACTIVE_CAREER_KEY = 'horario-upc-active-career';
+  const DENSITY_KEY = 'horario-upc-density';
+
+  const CAREERS = (window.CARRERAS && window.CARRERAS.length)
+    ? window.CARRERAS.filter(c => c && c.data && Array.isArray(c.data.courses))
+    : [{
+        id: 'sistemas-2027-1',
+        label: 'Ingeniería de Sistemas',
+        shortLabel: 'Sistemas',
+        storeKey: 'horario-upc-sistemas-2027-1-temporal',
+        data: window.HORARIOS_DATA,
+        pred: window.DOCENTES_PRED || {},
+        hasPred: Boolean(window.DOCENTES_PRED),
+      }];
+
+  let currentCareer = CAREERS.find(c => c.id === localStorage.getItem(ACTIVE_CAREER_KEY)) || CAREERS[0];
+  let DATA = currentCareer.data;
+  let PRED = currentCareer.pred || {};
+  let STORE_KEY = currentCareer.storeKey;
+
+  let selection = {};
+  let watchlist = new Set(); // materias marcadas con ★ ("A ver") para armar manualmente
+  let openCourses = new Set();
+  let filterMode = 'all'; // 'all' | 'watch' | 'sel'
+  let sideFiltersOpen = false;
+  let density = localStorage.getItem(DENSITY_KEY) === 'normal' ? 'normal' : 'compact';
+  let isPrinting = false;
+
+  // Filtros de la búsqueda general (panel lateral)
+  const sideFilters = {
+    days: new Set([0, 1, 2, 3, 4, 5, 6]),
+    startH: 6,
+    endH: 22,
+    noConflict: false,
+    onlyProf: '',
+    exclProf: '',
+  };
+
+  // Estado del generador automático
+  const autoState = {
+    courses: new Set(),
+    prefProfs: {},        // { [codigoMateria]: nombreProfesor }
+    prefStrict: false,    // true = obligatorio, false = priorizar
+    exclProfs: new Set(),
+    allowedDays: new Set([0, 1, 2, 3, 4, 5]),
+    startH: 6,
+    endH: 22,
+    blockOn: false,
+    blockFrom: 12,
+    blockTo: 14,
+    noConflict: true,
+    sort: 'gaps',
+  };
+
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const endDisplay = t => {
+    const m = toMin(t) + 1;
+    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  };
+  const fmtH = h => `${String(h).padStart(2, '0')}:00`;
+  const fmtMin = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const fmtDur = mins => {
+    if (!mins) return '0 h';
+    const h = Math.floor(mins / 60), m = mins % 60;
+    if (m === 0) return `${h} h`;
+    return `${h}h ${m}m`;
+  };
+
+  function setMobileView(view) {
+    document.body.dataset.mobileView = view;
+    document.getElementById('mnavCourses').classList.toggle('active', view === 'courses');
+    document.getElementById('mnavCalendar').classList.toggle('active', view === 'calendar');
+  }
+
+  function watchKey() { return STORE_KEY + ':watch'; }
+  function persistWatch() { localStorage.setItem(watchKey(), JSON.stringify([...watchlist])); }
+
+  function loadCareerState() {
+    DATA = currentCareer.data;
+    PRED = currentCareer.pred || {};
+    STORE_KEY = currentCareer.storeKey;
+    selection = {};
+    try { selection = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) {}
+    const validCodes = new Set(DATA.courses.map(c => c.code));
+    for (const code of Object.keys(selection)) {
+      const c = DATA.courses.find(c => c.code === code);
+      if (!c || !c.groups.some(g => g.name === selection[code])) delete selection[code];
+    }
+
+    watchlist = new Set();
+    try {
+      const savedWatch = JSON.parse(localStorage.getItem(watchKey())) || [];
+      if (Array.isArray(savedWatch)) {
+        for (const code of savedWatch) if (validCodes.has(code)) watchlist.add(code);
+      }
+    } catch (e) {}
+
+    openCourses = new Set(Object.keys(selection));
+
+    // Reinicia filtros específicos de carrera (los docentes cambian entre carreras)
+    sideFilters.days = new Set([0, 1, 2, 3, 4, 5, 6]);
+    sideFilters.startH = 6;
+    sideFilters.endH = 22;
+    sideFilters.noConflict = false;
+    sideFilters.onlyProf = '';
+    sideFilters.exclProf = '';
+
+    autoState.courses = new Set(watchlist.size ? [...watchlist] : Object.keys(selection));
+    autoState.prefProfs = {};
+    autoState.exclProfs.clear();
+    autoState.prefStrict = false;
+
+    const period = DATA.period || '';
+    const dateRange = (() => {
+      const counts = {};
+      for (const c of DATA.courses) {
+        for (const g of c.groups) {
+          if (!g.start || !g.end) continue;
+          const k = `${g.start} → ${g.end}`;
+          counts[k] = (counts[k] || 0) + 1;
+        }
+      }
+      const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      return best ? best[0] : '';
+    })();
+
+    document.title = `Mi Horario · ${currentCareer.shortLabel || DATA.program} ${period}`;
+    document.getElementById('periodPill').textContent = period ? `${period} · preliminar` : 'preliminar';
+    document.getElementById('subTitle').textContent = `${DATA.program}${dateRange ? ` · ${dateRange}` : ''} · UPC`;
+  }
+
+  function populateCareerSelect() {
+    const sel = document.getElementById('careerSelect');
+    sel.innerHTML = CAREERS.map(c =>
+      `<option value="${esc(c.id)}"${c.id === currentCareer.id ? ' selected' : ''}>${esc(c.label)}</option>`
+    ).join('');
+    sel.onchange = () => {
+      const next = CAREERS.find(c => c.id === sel.value);
+      if (!next) return;
+      currentCareer = next;
+      localStorage.setItem(ACTIVE_CAREER_KEY, next.id);
+      searchEl.value = '';
+      filterMode = 'all';
+      loadCareerState();
+      renderSideFilterControls();
+      renderAll();
+      if (document.getElementById('autoModal').classList.contains('show')) {
+        renderAutoModalControls();
+        resetAutoResults();
+      }
+    };
+  }
+
+  const colorOf = (code, mapCodes = null) => {
+    const codes = mapCodes || Object.keys(selection).sort();
+    const idx = codes.indexOf(code);
+    return PALETTE[(idx >= 0 ? idx : 0) % PALETTE.length];
+  };
+
+  function selectedSessions() {
+    const out = [];
+    for (const [code, gname] of Object.entries(selection)) {
+      const course = DATA.courses.find(c => c.code === code);
+      if (!course) continue;
+      const group = course.groups.find(g => g.name === gname);
+      if (!group) continue;
+      for (const s of group.sessions) {
+        out.push({
+          code, cname: course.name, gname, ...s,
+          startMin: toMin(s.start), endMin: toMin(s.end) + 1,
+        });
+      }
+    }
+    return out;
+  }
+
+  function findConflicts(sessions) {
+    const bad = new Set();
+    const pairs = [];
+    for (let i = 0; i < sessions.length; i++) {
+      for (let j = i + 1; j < sessions.length; j++) {
+        const a = sessions[i], b = sessions[j];
+        if (a.dayIdx === b.dayIdx && a.startMin < b.endMin && b.startMin < a.endMin) {
+          bad.add(i); bad.add(j);
+          pairs.push([a, b]);
+        }
+      }
+    }
+    return { bad, pairs };
+  }
+
+  function groupConflicts(code, g) {
+    const others = selectedSessions().filter(s => s.code !== code);
+    for (const s of g.sessions) {
+      const sa = toMin(s.start), se = toMin(s.end) + 1;
+      if (others.some(o => o.dayIdx === s.dayIdx && sa < o.endMin && o.startMin < se)) return true;
+    }
+    return false;
+  }
+
+  function groupTeacherNames(code, gname) {
+    const e = (PRED[code] || {})[gname];
+    if (e && e.p && e.p.length) return e.p.map(x => x[0]);
+    return [];
+  }
+
+  // Opciones únicas de profesores para una materia concreta (con mejor % o marca oficial)
+  function courseTeacherOptions(code) {
+    const predCourse = PRED[code];
+    if (!predCourse) return [];
+    const map = new Map(); // nombre -> { name, maxPct, real, groups }
+    for (const entry of Object.values(predCourse)) {
+      for (const [name, pct] of (entry.p || [])) {
+        const cur = map.get(name) || { name, maxPct: 0, real: false, groups: 0 };
+        cur.maxPct = Math.max(cur.maxPct, pct || 0);
+        cur.real = cur.real || Boolean(entry.real);
+        cur.groups++;
+        map.set(name, cur);
+      }
+    }
+    return [...map.values()].sort((a, b) => Number(b.real) - Number(a.real) || b.maxPct - a.maxPct || a.name.localeCompare(b.name));
+  }
+
+  // 1.0 si es docente principal/confirmado, 0.5 si es 2.ª opción probable, 0 si no coincide
+  function groupPrefScore(code, gname, prefName) {
+    if (!prefName) return 0;
+    const e = (PRED[code] || {})[gname];
+    if (!e || !e.p || !e.p.length) return 0;
+    if (e.p[0][0] === prefName) return 1;
+    if (e.p.some(x => x[0] === prefName)) return 0.5;
+    return 0;
+  }
+
+  function allCareerTeachers() {
+    const map = new Map();
+    for (const predCourse of Object.values(PRED)) {
+      for (const entry of Object.values(predCourse)) {
+        for (const [name] of (entry.p || [])) map.set(name, (map.get(name) || 0) + 1);
+      }
+    }
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }
+
+  function activeSideFilterCount() {
+    let n = 0;
+    if (sideFilters.days.size < 7) n++;
+    if (sideFilters.startH > 6 || sideFilters.endH < 22) n++;
+    if (sideFilters.noConflict) n++;
+    if (sideFilters.onlyProf) n++;
+    if (sideFilters.exclProf) n++;
+    return n;
+  }
+
+  function groupMatchesSideFilters(code, g, teacherQuery = '') {
+    const daysAll = sideFilters.days.size === 7;
+    const timeAll = sideFilters.startH <= 6 && sideFilters.endH >= 22;
+    const startMin = sideFilters.startH * 60;
+    const endMin = sideFilters.endH * 60;
+    const tNames = groupTeacherNames(code, g.name);
+
+    if (teacherQuery && !tNames.some(t => t.toLowerCase().includes(teacherQuery))) return false;
+    if (sideFilters.onlyProf && !tNames.includes(sideFilters.onlyProf)) return false;
+    if (sideFilters.exclProf && tNames.includes(sideFilters.exclProf)) return false;
+    if (!daysAll || !timeAll) {
+      if (!g.sessions.length) return false;
+      for (const s of g.sessions) {
+        if (!daysAll && !sideFilters.days.has(s.dayIdx)) return false;
+        if (!timeAll && (toMin(s.start) < startMin || toMin(s.end) + 1 > endMin)) return false;
+      }
+    }
+    if (sideFilters.noConflict && groupConflicts(code, g)) return false;
+    return true;
+  }
+
+  function renderSideFilterControls() {
+    const daysEl = document.getElementById('sfDays');
+    daysEl.innerHTML = DAY_ABBR.map((d, i) =>
+      `<button type="button" class="day-pill${sideFilters.days.has(i) ? ' on' : ''}" data-sday="${i}" style="padding:3px 7px;font-size:10.5px">${d}</button>`
+    ).join('');
+    daysEl.querySelectorAll('button[data-sday]').forEach(btn => {
+      btn.onclick = () => {
+        const d = Number(btn.dataset.sday);
+        if (sideFilters.days.has(d)) {
+          if (sideFilters.days.size > 1) sideFilters.days.delete(d);
+        } else {
+          sideFilters.days.add(d);
+        }
+        renderSideFilterControls();
+        renderList();
+      };
+    });
+
+    fillHourSelect(document.getElementById('sfStartH'), 6, 20, sideFilters.startH);
+    fillHourSelect(document.getElementById('sfEndH'), 8, 22, sideFilters.endH);
+    document.getElementById('sfNoConflict').checked = sideFilters.noConflict;
+
+    const profWrap = document.getElementById('sfProfWrap');
+    const allProfs = allCareerTeachers();
+    if (!allProfs.length) {
+      profWrap.style.display = 'none';
+      sideFilters.onlyProf = '';
+      sideFilters.exclProf = '';
+    } else {
+      profWrap.style.display = 'flex';
+      const opts = `<option value="">— Todos —</option>` + allProfs.map(([n, cnt]) =>
+        `<option value="${esc(n)}">${esc(n)} (${cnt})</option>`
+      ).join('');
+      const onlySel = document.getElementById('sfOnlyProf');
+      const exclSel = document.getElementById('sfExclProf');
+      onlySel.innerHTML = opts;
+      exclSel.innerHTML = `<option value="">— Ninguno —</option>` + allProfs.map(([n, cnt]) =>
+        `<option value="${esc(n)}">${esc(n)} (${cnt})</option>`
+      ).join('');
+      onlySel.value = allProfs.some(([n]) => n === sideFilters.onlyProf) ? sideFilters.onlyProf : '';
+      exclSel.value = allProfs.some(([n]) => n === sideFilters.exclProf) ? sideFilters.exclProf : '';
+      sideFilters.onlyProf = onlySel.value;
+      sideFilters.exclProf = exclSel.value;
+    }
+
+    const cnt = activeSideFilterCount();
+    const badge = document.getElementById('sideFilterBadge');
+    badge.textContent = String(cnt);
+    badge.style.display = cnt ? 'inline-block' : 'none';
+    document.getElementById('btnSideFilter').classList.toggle('active', sideFiltersOpen || cnt > 0);
+    document.getElementById('sideFiltersPanel').classList.toggle('show', sideFiltersOpen);
+  }
+
+  function resetSideFilters() {
+    sideFilters.days = new Set([0, 1, 2, 3, 4, 5, 6]);
+    sideFilters.startH = 6;
+    sideFilters.endH = 22;
+    sideFilters.noConflict = false;
+    sideFilters.onlyProf = '';
+    sideFilters.exclProf = '';
+    searchEl.value = '';
+    renderSideFilterControls();
+    renderList();
+  }
+
+  function profSummary(code, gname) {
+    const e = (PRED[code] || {})[gname];
+    if (!e || !e.p || !e.p.length) return '';
+    if (e.real) return e.p.map(x => x[0]).join(' / ');
+    const pct = Math.min(95, Math.round(e.p[0][1] / 5) * 5);
+    return `${e.p[0][0]} (~${pct}%)`;
+  }
+
+  function profHtml(code, gname) {
+    const e = (PRED[code] || {})[gname];
+    if (!e) return '';
+    if (e.real) {
+      return `<div class="prof">Prof.: <b>${e.p.map(x => esc(x[0])).join(' / ')}</b></div>`;
+    }
+    const pctBadge = v => {
+      const r = Math.min(95, Math.round(v / 5) * 5);
+      const cls = r >= 65 ? 'high' : r < 40 ? 'low' : '';
+      return `<span class="prof-pct ${cls}">~${r}%</span>`;
+    };
+    const [first, second] = e.p;
+    return `<div class="prof" title="Estimado con semestres anteriores; no es oficial">` +
+      `Prof. probable: <b>${esc(first[0])}</b>${pctBadge(first[1])}` +
+      (second ? `<span class="prof-alt">o ${esc(second[0])} ${pctBadge(second[1])}</span>` : '') +
+      `</div>`;
+  }
+
+  /* ---------- Panel de materias ---------- */
+  const listEl = document.getElementById('courseList');
+  const searchEl = document.getElementById('search');
+  const tabAllEl = document.getElementById('tabAll');
+  const tabWatchEl = document.getElementById('tabWatch');
+  const tabSelEl = document.getElementById('tabSel');
+
+  function updateFilterTabs() {
+    const nSel = Object.keys(selection).length;
+    const nWatch = watchlist.size;
+    tabWatchEl.textContent = `★ Ver (${nWatch})`;
+    tabSelEl.textContent = `Elegidas (${nSel})`;
+    tabAllEl.classList.toggle('active', filterMode === 'all');
+    tabWatchEl.classList.toggle('active', filterMode === 'watch');
+    tabSelEl.classList.toggle('active', filterMode === 'sel');
+    const lbl = document.getElementById('mnavCalLabel');
+    lbl.innerHTML = nSel ? `Horario <span class="mnav-badge">${nSel}</span>` : 'Horario';
+  }
+
+  function renderList() {
+    updateFilterTabs();
+    const q = searchEl.value.trim().toLowerCase();
+    const sfCnt = activeSideFilterCount();
+    const hasFilter = sfCnt > 0 || Boolean(q);
+    listEl.innerHTML = '';
+    let shownCourses = 0;
+    let shownGroups = 0;
+
+    for (const c of DATA.courses) {
+      const selGroup = selection[c.code];
+      const isWatched = watchlist.has(c.code);
+      if (filterMode === 'watch' && !isWatched) continue;
+      if (filterMode === 'sel' && !selGroup) continue;
+
+      const courseMatchesQ = !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
+      // Si el texto NO coincide con código/nombre, busca en los nombres/C.C. de profesores
+      const teacherQ = (q && !courseMatchesQ) ? q : '';
+      const filteredGroups = c.groups.filter(g => groupMatchesSideFilters(c.code, g, teacherQ));
+
+      if (!filteredGroups.length) continue;
+
+      shownCourses++;
+      shownGroups += filteredGroups.length;
+
+      const autoOpen = openCourses.has(c.code) || Boolean(teacherQ);
+      const div = document.createElement('div');
+      div.className = 'course' + (autoOpen ? ' open' : '') + (selGroup ? ' has-sel' : '');
+      const col = selGroup ? colorOf(c.code) : null;
+      const prefName = autoState.prefProfs[c.code] || '';
+
+      const head = document.createElement('div');
+      head.className = 'course-head';
+      head.innerHTML = `
+        <button type="button" class="pin-btn${isWatched ? ' pinned' : ''}" title="${isWatched ? 'Quitar de ★ Ver' : 'Marcar en ★ Ver para armar manualmente'}" aria-label="Marcar materia">${isWatched ? '★' : '☆'}</button>
+        ${col ? `<span class="dot" style="background:${col}"></span>` : ''}
+        <div class="course-meta">
+          <div class="code">${esc(c.code)}</div>
+          <div class="cname" title="${esc(c.name)}">${esc(c.name)}</div>
+        </div>
+        <span class="badge ${selGroup ? 'sel' : ''}" ${col ? `style="--sel-color:${col}"` : ''}>
+          ${selGroup ? 'G. ' + esc(selGroup.split('-')[0]) : `${filteredGroups.length}${filteredGroups.length !== c.groups.length ? '/' + c.groups.length : ''} gr.`}
+        </span>
+        <span class="chev">▶</span>`;
+      const pinBtn = head.querySelector('.pin-btn');
+      pinBtn.onclick = e => {
+        e.stopPropagation();
+        if (watchlist.has(c.code)) watchlist.delete(c.code);
+        else watchlist.add(c.code);
+        persistWatch();
+        renderList();
+      };
+      head.onclick = () => {
+        openCourses.has(c.code) ? openCourses.delete(c.code) : openCourses.add(c.code);
+        renderList();
+      };
+      div.appendChild(head);
+
+      const gwrap = document.createElement('div');
+      gwrap.className = 'groups';
+      const orderedGroups = prefName
+        ? filteredGroups.slice().sort((a, b) => groupPrefScore(c.code, b.name, prefName) - groupPrefScore(c.code, a.name, prefName))
+        : filteredGroups;
+
+      for (const g of orderedGroups) {
+        const isSel = selection[c.code] === g.name;
+        const conflicts = groupConflicts(c.code, g);
+        const prefScore = prefName ? groupPrefScore(c.code, g.name, prefName) : 0;
+        const gdiv = document.createElement('div');
+        gdiv.className = 'group' + (isSel ? ' selected' : '') + (conflicts ? ' conflict' : '') + (prefScore > 0 ? ' pref-match' : '');
+        if (isSel && col) {
+          gdiv.style.setProperty('--gcolor', col);
+          gdiv.style.setProperty('--gbg', col + '14');
+        }
+        const sessHtml = g.sessions
+          .slice()
+          .sort((a, b) => a.dayIdx - b.dayIdx || a.start.localeCompare(b.start))
+          .map(s => `<div class="sess-row"><span class="day-chip">${DAY_ABBR[s.dayIdx]}</span><span><b>${esc(s.start)}–${endDisplay(s.end)}</b></span><span class="sess-room" title="${esc(s.room)}">· ${esc(s.room)}</span></div>`)
+          .join('');
+        gdiv.innerHTML = `
+          <div class="gname">
+            <span class="gname-txt">Grupo ${esc(g.name)}</span>
+            ${prefScore > 0 ? `<span class="pref-star-tag">★ ${prefScore === 1 ? 'Prof. pref.' : '2.ª opc.'}</span>` : ''}
+            ${conflicts ? '<span class="warn">⚠ choca</span>' : ''}
+          </div>
+          <div class="sess-list">${sessHtml || '<i style="color:var(--muted)">sin horario publicado</i>'}</div>
+          ${profHtml(c.code, g.name)}`;
+        gdiv.onclick = () => {
+          if (isSel) delete selection[c.code];
+          else selection[c.code] = g.name;
+          persist();
+          renderAll();
+        };
+        gwrap.appendChild(gdiv);
+      }
+      div.appendChild(gwrap);
+      listEl.appendChild(div);
+    }
+
+    // Actualiza barra de resumen de filtros activos
+    const sumEl = document.getElementById('sfSummary');
+    const sumTxt = document.getElementById('sfSummaryText');
+    const badge = document.getElementById('sideFilterBadge');
+    badge.textContent = String(sfCnt);
+    badge.style.display = sfCnt ? 'inline-block' : 'none';
+    document.getElementById('btnSideFilter').classList.toggle('active', sideFiltersOpen || sfCnt > 0);
+    if (hasFilter) {
+      sumTxt.textContent = `${shownGroups} grupo(s) en ${shownCourses} materia(s)`;
+      sumEl.classList.add('show');
+    } else {
+      sumEl.classList.remove('show');
+    }
+
+    if (!shownCourses) {
+      if (filterMode === 'watch') {
+        listEl.innerHTML = `<div class="list-empty">No tienes materias marcadas con <b>★</b>${hasFilter ? ' que coincidan con tus filtros' : ''}.<br>Pulsa la estrella ☆ en las materias que quieras comparar manualmente.</div>`;
+      } else if (filterMode === 'sel') {
+        listEl.innerHTML = `<div class="list-empty">Aún no has elegido grupos${hasFilter ? ' que coincidan con tus filtros' : ''}.<br>Cambia a <b>Todas</b> o usa <b>Auto-armar</b>.</div>`;
+      } else {
+        listEl.innerHTML = `<div class="list-empty">Ningún grupo coincide con ${q ? `“${esc(q)}”` : 'los filtros actuales'}.<br><button type="button" class="sm" id="btnEmptyResetFilters" style="margin-top:8px">Limpiar filtros</button></div>`;
+        const b = document.getElementById('btnEmptyResetFilters');
+        if (b) b.onclick = resetSideFilters;
+      }
+    }
+  }
+
+  /* ---------- Grilla semanal ---------- */
+  const calEl = document.getElementById('calendar');
+  const calCardEl = document.getElementById('calCard');
+  const emptyEl = document.getElementById('emptyMsg');
+  const legendEl = document.getElementById('legend');
+
+  function computeRange(sessions) {
+    let minH = ABS_MAX_H, maxH = ABS_MIN_H;
+    for (const s of sessions) {
+      minH = Math.min(minH, Math.floor(s.startMin / 60));
+      maxH = Math.max(maxH, Math.ceil(s.endMin / 60));
+    }
+    return {
+      startH: Math.max(ABS_MIN_H, minH),
+      endH: Math.min(ABS_MAX_H, Math.max(minH + 2, maxH)),
+    };
+  }
+
+  function renderCalendar() {
+    const sessions = selectedSessions();
+    const { bad, pairs } = findConflicts(sessions);
+
+    const bar = document.getElementById('conflictBar');
+    if (pairs.length) {
+      const msgs = pairs.map(([a, b]) =>
+        `${a.code} (G.${a.gname.split('-')[0]}) y ${b.code} (G.${b.gname.split('-')[0]}) el ${DAYS[a.dayIdx]} ${Math.max(a.startMin, b.startMin) === a.startMin ? a.start : b.start}`
+      );
+      bar.innerHTML = `<span>⚠ Choques detectados:</span> ${msgs.map(esc).join(' · ')}`;
+      bar.classList.add('show');
+    } else {
+      bar.classList.remove('show');
+    }
+
+    if (!sessions.length) {
+      calCardEl.style.display = 'none';
+      legendEl.classList.remove('show');
+      emptyEl.style.display = 'block';
+      return;
+    }
+    emptyEl.style.display = 'none';
+    calCardEl.style.display = 'block';
+
+    const showSunday = sessions.some(s => s.dayIdx === 6);
+    const nDays = showSunday ? 7 : 6;
+    calEl.style.setProperty('--ndays', nDays);
+
+    const { startH, endH } = computeRange(sessions);
+    const spanH = Math.max(1, endH - startH);
+
+    const printHourH = Math.max(20, Math.min(42, Math.floor(450 / spanH)));
+    const hourH = isPrinting ? printHourH : (density === 'compact' ? 38 : 50);
+    const totalH = spanH * hourH;
+
+    let html = '<div class="cal-corner"></div>';
+    for (let d = 0; d < nDays; d++) {
+      const count = sessions.filter(s => s.dayIdx === d).length;
+      html += `<div class="cal-dayhead">${DAYS[d]}${count ? `<span class="dcount">(${count})</span>` : ''}</div>`;
+    }
+
+    html += `<div class="cal-times" style="height:${totalH}px">`;
+    for (let h = startH; h <= endH; h++) {
+      const cls = h === startH ? 'tlabel edge-top' : h === endH ? 'tlabel edge-bot' : 'tlabel';
+      html += `<div class="${cls}" style="top:${(h - startH) * hourH}px">${fmtH(h)}</div>`;
+    }
+    html += '</div>';
+
+    for (let d = 0; d < nDays; d++) {
+      html += `<div class="cal-day" style="height:${totalH}px">`;
+      for (let h = startH + 1; h < endH; h++) {
+        html += `<div class="hline" style="top:${(h - startH) * hourH}px"></div>`;
+      }
+      if (!isPrinting && hourH >= 38) {
+        for (let h = startH; h < endH; h++) {
+          html += `<div class="hline half" style="top:${(h - startH + 0.5) * hourH}px"></div>`;
+        }
+      }
+
+      const daySess = sessions
+        .map((s, i) => ({ s, i }))
+        .filter(x => x.s.dayIdx === d)
+        .sort((a, b) => a.s.startMin - b.s.startMin || a.s.endMin - b.s.endMin);
+
+      const cols = [];
+      const layout = new Map();
+      let cluster = [], clusterEnd = -1;
+      const closeCluster = () => {
+        for (const it of cluster) layout.get(it.i).ncols = cols.length;
+        cols.length = 0;
+        cluster = [];
+      };
+      for (const it of daySess) {
+        if (cluster.length && it.s.startMin >= clusterEnd) closeCluster();
+        let col = cols.findIndex(end => end <= it.s.startMin);
+        if (col === -1) { col = cols.length; cols.push(0); }
+        cols[col] = it.s.endMin;
+        layout.set(it.i, { col, ncols: 1 });
+        cluster.push(it);
+        clusterEnd = Math.max(clusterEnd, it.s.endMin);
+      }
+      closeCluster();
+
+      for (const { s, i } of daySess) {
+        const { col, ncols } = layout.get(i);
+        const top = (s.startMin - startH * 60) / 60 * hourH + 1;
+        const height = Math.max(18, (s.endMin - s.startMin) / 60 * hourH - 2);
+        const w = 100 / ncols;
+        const c = colorOf(s.code);
+        const tiny = height < 28;
+        const short = !tiny && height < 52;
+        const narrow = ncols >= 2;
+        const prof = profSummary(s.code, s.gname);
+        const tip = `${s.code} · ${s.cname}\nGrupo ${s.gname}\n${DAYS[s.dayIdx]} ${s.start}–${endDisplay(s.end)} · ${s.room}${prof ? '\nProf.: ' + prof : ''}`;
+        html += `<div class="block${bad.has(i) ? ' conflict' : ''}${tiny ? ' tiny' : ''}${short ? ' short' : ''}${narrow ? ' narrow' : ''}" data-code="${esc(s.code)}" title="${esc(tip)}"
+                   style="top:${top}px;height:${height}px;background:${c};
+                          left:calc(${col * w}% + 2px);right:auto;width:calc(${w}% - 4px)">
+            <div class="bhead"><span>${esc(s.code)} · G.${esc(s.gname.split('-')[0])}</span><span class="btime">${esc(s.start)}</span></div>
+            <div class="bname">${esc(s.cname)}</div>
+            <div class="broom">${esc(s.room)}</div>
+          </div>`;
+      }
+      html += '</div>';
+    }
+    calEl.innerHTML = html;
+
+    calEl.querySelectorAll('.block').forEach(b => {
+      b.onclick = () => {
+        openCourses.add(b.dataset.code);
+        searchEl.value = '';
+        filterMode = 'all';
+        renderList();
+        setMobileView('courses');
+        requestAnimationFrame(() => {
+          const target = [...listEl.querySelectorAll('.course-head .code')].find(e => e.textContent === b.dataset.code);
+          if (target) target.closest('.course').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      };
+    });
+
+    const codes = Object.keys(selection).sort();
+    legendEl.innerHTML = codes.map(code => {
+      const course = DATA.courses.find(c => c.code === code);
+      const gname = selection[code];
+      const prof = profSummary(code, gname);
+      return `<div class="leg-item">
+        <span class="leg-swatch" style="background:${colorOf(code)}"></span>
+        <span><b>${esc(code)}</b> G.${esc(gname.split('-')[0])} · ${esc(course ? course.name : '')}` +
+        (prof ? ` <span class="leg-prof">(${esc(prof)})</span>` : '') +
+        `</span></div>`;
+    }).join('');
+    legendEl.classList.toggle('show', codes.length > 0);
+  }
+
+  function renderStats() {
+    const sessions = selectedSessions();
+    const nCourses = Object.keys(selection).length;
+    const hours = sessions.reduce((a, s) => a + (s.endMin - s.startMin), 0) / 60;
+    const html = nCourses
+      ? `<span class="stat-pill"><b>${nCourses}</b> mat.</span><span class="stat-pill"><b>${hours % 1 ? hours.toFixed(1) : hours}</b> h/sem</span>`
+      : '';
+    document.getElementById('stats').innerHTML = html;
+    document.getElementById('statsPrint').innerHTML = html;
+  }
+
+  function syncDensityButtons() {
+    document.getElementById('btnCompact').classList.toggle('active', density === 'compact');
+    document.getElementById('btnNormal').classList.toggle('active', density === 'normal');
+  }
+
+  function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(selection)); }
+  function renderAll() { renderList(); renderCalendar(); renderStats(); }
+
+  /* ---------- Generador automático de horario ---------- */
+  const autoModal = document.getElementById('autoModal');
+  const autoCourseSearch = document.getElementById('autoCourseSearch');
+  const autoCourseList = document.getElementById('autoCourseList');
+  const autoProfSearch = document.getElementById('autoProfSearch');
+  const autoProfList = document.getElementById('autoProfList');
+  const autoResultsEl = document.getElementById('autoResults');
+  const autoSummaryEl = document.getElementById('autoSummary');
+
+  function fillHourSelect(el, fromH, toH, selected) {
+    el.innerHTML = '';
+    for (let h = fromH; h <= toH; h++) {
+      const opt = document.createElement('option');
+      opt.value = h;
+      opt.textContent = fmtH(h);
+      if (h === selected) opt.selected = true;
+      el.appendChild(opt);
+    }
+  }
+
+  function renderAutoDayPills() {
+    const wrap = document.getElementById('autoDayPills');
+    wrap.innerHTML = DAY_ABBR.map((d, i) =>
+      `<button type="button" class="day-pill${autoState.allowedDays.has(i) ? ' on' : ''}" data-day="${i}">${d}</button>`
+    ).join('');
+    wrap.querySelectorAll('.day-pill').forEach(btn => {
+      btn.onclick = () => {
+        const d = Number(btn.dataset.day);
+        if (autoState.allowedDays.has(d)) {
+          if (autoState.allowedDays.size > 1) autoState.allowedDays.delete(d);
+        } else {
+          autoState.allowedDays.add(d);
+        }
+        renderAutoDayPills();
+      };
+    });
+  }
+
+  function renderAutoCourseList() {
+    const q = autoCourseSearch.value.trim().toLowerCase();
+    const list = DATA.courses.filter(c => !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q));
+    autoCourseList.innerHTML = list.map(c => {
+      const checked = autoState.courses.has(c.code);
+      return `<label class="af-check">
+        <input type="checkbox" data-code="${esc(c.code)}"${checked ? ' checked' : ''}>
+        <span><b>${esc(c.code)}</b> · ${esc(c.name)} <span class="af-cnt">(${c.groups.length} gr.)</span></span>
+      </label>`;
+    }).join('') || `<div class="af-note" style="padding:8px">Sin resultados.</div>`;
+
+    autoCourseList.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+      chk.onchange = () => {
+        if (chk.checked) autoState.courses.add(chk.dataset.code);
+        else {
+          autoState.courses.delete(chk.dataset.code);
+          delete autoState.prefProfs[chk.dataset.code];
+        }
+        updateAutoCourseCount();
+        renderAutoPrefList();
+        renderAutoProfList();
+      };
+    });
+    updateAutoCourseCount();
+  }
+
+  function updateAutoCourseCount() {
+    const n = autoState.courses.size;
+    const nPref = Object.entries(autoState.prefProfs).filter(([code, prof]) => prof && autoState.courses.has(code)).length;
+    document.getElementById('autoCourseCount').textContent = `(${n})`;
+    document.getElementById('autoPrefCount').textContent = `(${nPref})`;
+    autoSummaryEl.textContent = n
+      ? `${n} materia(s)${nPref ? ` · ${nPref} prof. deseado(s)` : ''} · ${autoState.exclProfs.size} prof. excluido(s).`
+      : 'Elige al menos una materia para empezar.';
+  }
+
+  function renderAutoPrefList() {
+    const wrap = document.getElementById('autoPrefWrap');
+    const none = document.getElementById('autoPrefNone');
+    const listElPref = document.getElementById('autoPrefList');
+    const strictEl = document.getElementById('autoPrefStrict');
+    strictEl.checked = autoState.prefStrict;
+
+    // Limpia preferencias de materias desmarcadas o inválidas
+    for (const code of Object.keys(autoState.prefProfs)) {
+      if (!autoState.courses.has(code)) delete autoState.prefProfs[code];
+    }
+
+    const coursesWithProfs = [...autoState.courses]
+      .sort()
+      .map(code => ({
+        code,
+        course: DATA.courses.find(c => c.code === code),
+        opts: courseTeacherOptions(code),
+      }))
+      .filter(x => x.course && x.opts.length > 0);
+
+    if (!coursesWithProfs.length) {
+      wrap.style.display = 'none';
+      none.style.display = 'block';
+      document.getElementById('autoPrefCount').textContent = '(0)';
+      updateAutoCourseCount();
+      return;
+    }
+
+    wrap.style.display = 'block';
+    none.style.display = 'none';
+
+    listElPref.innerHTML = coursesWithProfs.map(({ code, course, opts }) => {
+      const cur = autoState.prefProfs[code] || '';
+      const validCur = opts.some(o => o.name === cur) ? cur : '';
+      if (cur && !validCur) delete autoState.prefProfs[code];
+      const optionsHtml = `<option value="">Cualquiera</option>` + opts.map(o => {
+        const tag = o.real ? 'oficial' : `~${Math.min(95, Math.round(o.maxPct / 5) * 5)}%`;
+        return `<option value="${esc(o.name)}"${o.name === validCur ? ' selected' : ''}>${esc(o.name)} (${tag})</option>`;
+      }).join('');
+      return `<div class="pref-item">
+        <div class="pref-item-label">${esc(code)} · ${esc(course.name)}</div>
+        <select data-pref-code="${esc(code)}">${optionsHtml}</select>
+      </div>`;
+    }).join('');
+
+    listElPref.querySelectorAll('select[data-pref-code]').forEach(sel => {
+      sel.onchange = () => {
+        const code = sel.dataset.prefCode;
+        if (sel.value) autoState.prefProfs[code] = sel.value;
+        else delete autoState.prefProfs[code];
+        updateAutoCourseCount();
+        renderList();
+      };
+    });
+    updateAutoCourseCount();
+  }
+
+  function collectTeachersForSelectedCourses() {
+    const map = new Map(); // name -> count
+    const codes = autoState.courses.size ? [...autoState.courses] : DATA.courses.map(c => c.code);
+    for (const code of codes) {
+      const predCourse = PRED[code];
+      if (!predCourse) continue;
+      for (const entry of Object.values(predCourse)) {
+        for (const [name] of (entry.p || [])) {
+          map.set(name, (map.get(name) || 0) + 1);
+        }
+      }
+    }
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }
+
+  function renderAutoProfList() {
+    const profs = collectTeachersForSelectedCourses();
+    const wrap = document.getElementById('autoProfWrap');
+    const none = document.getElementById('autoProfNone');
+    const hasAnyPred = Object.keys(PRED).length > 0;
+    document.getElementById('autoExclCount').textContent = `(${autoState.exclProfs.size})`;
+
+    if (!hasAnyPred) {
+      wrap.style.display = 'none';
+      none.style.display = 'block';
+      return;
+    }
+    wrap.style.display = 'block';
+    none.style.display = 'none';
+
+    const q = autoProfSearch.value.trim().toLowerCase();
+    const filtered = profs.filter(([n]) => !q || n.toLowerCase().includes(q));
+    autoProfList.innerHTML = filtered.map(([name, cnt]) => {
+      const checked = autoState.exclProfs.has(name);
+      return `<label class="af-check">
+        <input type="checkbox" data-prof="${esc(name)}"${checked ? ' checked' : ''}>
+        <span>${esc(name)} <span class="af-cnt">(${cnt})</span></span>
+      </label>`;
+    }).join('') || `<div class="af-note" style="padding:8px">${profs.length ? 'Sin coincidencias.' : 'Las materias elegidas no tienen historial docente (ej. UPC*).'}</div>`;
+
+    autoProfList.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+      chk.onchange = () => {
+        if (chk.checked) autoState.exclProfs.add(chk.dataset.prof);
+        else autoState.exclProfs.delete(chk.dataset.prof);
+        document.getElementById('autoExclCount').textContent = `(${autoState.exclProfs.size})`;
+        updateAutoCourseCount();
+      };
+    });
+  }
+
+  function renderAutoModalControls() {
+    document.getElementById('autoSub').textContent =
+      `${currentCareer.label} (${DATA.period || ''}) · Filtra días, horas y profesores.`;
+    renderAutoDayPills();
+    fillHourSelect(document.getElementById('autoStartH'), 6, 20, autoState.startH);
+    fillHourSelect(document.getElementById('autoEndH'), 8, 22, autoState.endH);
+    fillHourSelect(document.getElementById('autoBlockFrom'), 6, 21, autoState.blockFrom);
+    fillHourSelect(document.getElementById('autoBlockTo'), 7, 22, autoState.blockTo);
+    document.getElementById('autoBlockToggle').checked = autoState.blockOn;
+    document.getElementById('autoBlockRow').style.display = autoState.blockOn ? 'flex' : 'none';
+    document.getElementById('autoNoConflict').checked = autoState.noConflict;
+    document.getElementById('autoSort').value = autoState.sort;
+    renderAutoCourseList();
+    renderAutoPrefList();
+    renderAutoProfList();
+  }
+
+  function resetAutoResults() {
+    autoResultsEl.innerHTML = `<div class="res-empty">
+      <h3>Listo para combinar</h3>
+      Marca tus materias, ajusta los días/horas o excluye profesores si lo necesitas y pulsa <b>Generar combinaciones</b>.
+    </div>`;
+  }
+
+  function openAutoModal() {
+    if (!autoState.courses.size) {
+      if (watchlist.size) autoState.courses = new Set([...watchlist]);
+      else if (Object.keys(selection).length) autoState.courses = new Set(Object.keys(selection));
+    }
+    renderAutoModalControls();
+    autoModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAutoModal() {
+    autoModal.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  function evaluateCombo(chosen, totalPrefCourses) {
+    const sess = [];
+    let prefScore = 0;
+    let prefMatches = 0;
+    for (const item of chosen) {
+      for (const s of item.sess) sess.push(s);
+      if (item.prefScore > 0) {
+        prefScore += item.prefScore;
+        prefMatches++;
+      }
+    }
+    // Choques
+    let conflicts = 0;
+    for (let i = 0; i < sess.length; i++) {
+      for (let j = i + 1; j < sess.length; j++) {
+        if (sess[i].d === sess[j].d && sess[i].s < sess[j].e && sess[j].s < sess[i].e) conflicts++;
+      }
+    }
+    // Métricas por día
+    const byDay = Array.from({ length: 7 }, () => []);
+    for (const s of sess) byDay[s.d].push(s);
+    let days = 0, gaps = 0, minStart = 24 * 60, maxEnd = 0, totalMins = 0, sumStart = 0;
+    for (const arr of byDay) {
+      if (!arr.length) continue;
+      days++;
+      arr.sort((a, b) => a.s - b.s || a.e - b.e);
+      minStart = Math.min(minStart, arr[0].s);
+      sumStart += arr[0].s;
+      let curEnd = arr[0].e;
+      maxEnd = Math.max(maxEnd, curEnd);
+      totalMins += arr[0].e - arr[0].s;
+      for (let k = 1; k < arr.length; k++) {
+        totalMins += arr[k].e - arr[k].s;
+        if (arr[k].s > curEnd) gaps += arr[k].s - curEnd;
+        curEnd = Math.max(curEnd, arr[k].e);
+        maxEnd = Math.max(maxEnd, curEnd);
+      }
+    }
+    if (minStart > maxEnd) { minStart = 0; maxEnd = 0; }
+    const avgStart = days ? sumStart / days : 0;
+    return { chosen, sess, conflicts, days, gaps, minStart, maxEnd, avgStart, totalMins, prefScore, prefMatches, totalPrefCourses };
+  }
+
+  function runAutoScheduler() {
+    // Valida que las materias existan en la carrera activa
+    const validCourseMap = new Map(DATA.courses.map(c => [c.code, c]));
+    const codes = [...autoState.courses].filter(code => validCourseMap.has(code));
+    if (!codes.length) {
+      autoResultsEl.innerHTML = `<div class="res-empty err"><h3>Selecciona al menos una materia</h3>Marca en la columna <b>1. Materias</b> qué cursos quieres incluir en tu horario.</div>`;
+      return;
+    }
+
+    if (!autoState.allowedDays.size) {
+      autoResultsEl.innerHTML = `<div class="res-empty err"><h3>Selecciona al menos un día</h3>Activa uno o más días en <b>2. Días y franja horaria</b>.</div>`;
+      return;
+    }
+
+    const startMinAllowed = autoState.startH * 60;
+    const endMinAllowed = autoState.endH * 60;
+    if (startMinAllowed >= endMinAllowed) {
+      autoResultsEl.innerHTML = `<div class="res-empty err"><h3>Franja horaria inválida</h3>La hora <b>Desde</b> debe ser menor que <b>Hasta</b>.</div>`;
+      return;
+    }
+    if (autoState.blockOn && autoState.blockFrom >= autoState.blockTo) {
+      autoResultsEl.innerHTML = `<div class="res-empty err"><h3>Franja bloqueada inválida</h3>La hora inicial de bloqueo debe ser menor que la hora final.</div>`;
+      return;
+    }
+
+    // Valida profesores preferidos vs excluidos (detecta contradicciones)
+    const activePrefs = {};
+    const contradictions = [];
+    for (const code of codes) {
+      const pref = autoState.prefProfs[code];
+      if (!pref) continue;
+      // verifica que el profesor siga existiendo en los datos de la materia
+      if (!courseTeacherOptions(code).some(o => o.name === pref)) {
+        delete autoState.prefProfs[code];
+        continue;
+      }
+      activePrefs[code] = pref;
+      if (autoState.exclProfs.has(pref)) {
+        contradictions.push(`<li><b>${esc(code)}</b>: marcaste a <b>${esc(pref)}</b> como deseado y también como excluido.</li>`);
+      }
+    }
+    if (contradictions.length) {
+      autoResultsEl.innerHTML = `<div class="res-empty err">
+        <h3>Conflicto en filtros de profesores</h3>
+        Un mismo profesor no puede estar deseado y excluido a la vez:
+        <ul>${contradictions.join('')}</ul>
+      </div>`;
+      autoSummaryEl.textContent = 'Corrige la contradicción de profesores para continuar.';
+      return;
+    }
+
+    const totalPrefCourses = Object.keys(activePrefs).length;
+    const blockOn = autoState.blockOn && autoState.blockFrom < autoState.blockTo;
+    const blockS = autoState.blockFrom * 60;
+    const blockE = autoState.blockTo * 60;
+
+    // Pre-filtrar grupos válidos por materia
+    const pools = [];
+    const emptyReasons = [];
+    for (const code of codes) {
+      const course = validCourseMap.get(code);
+      const prefName = activePrefs[code] || '';
+      let byTime = 0, byDay = 0, byBlock = 0, byProf = 0, byPrefStrict = 0, noSched = 0;
+      const valid = [];
+
+      for (const g of course.groups) {
+        if (!g.sessions.length) { noSched++; continue; }
+        const sess = g.sessions.map(s => ({ d: s.dayIdx, s: toMin(s.start), e: toMin(s.end) + 1, room: s.room, start: s.start, end: s.end }));
+
+        if (sess.some(x => !autoState.allowedDays.has(x.d))) { byDay++; continue; }
+        if (sess.some(x => x.s < startMinAllowed || x.e > endMinAllowed)) { byTime++; continue; }
+        if (blockOn && sess.some(x => x.s < blockE && blockS < x.e)) { byBlock++; continue; }
+        const tNames = groupTeacherNames(code, g.name);
+        if (tNames.some(t => autoState.exclProfs.has(t))) { byProf++; continue; }
+
+        const prefScore = prefName ? groupPrefScore(code, g.name, prefName) : 0;
+        if (prefName && autoState.prefStrict && prefScore === 0) { byPrefStrict++; continue; }
+
+        const schedKey = sess.map(x => `${x.d}|${x.s}|${x.e}`).sort().join(';');
+        valid.push({ code, cname: course.name, g, sess, schedKey, tNames, prefScore, prefName });
+      }
+
+      if (!valid.length) {
+        const parts = [];
+        if (byDay) parts.push(`${byDay} por día`);
+        if (byTime) parts.push(`${byTime} por hora`);
+        if (byBlock) parts.push(`${byBlock} en franja bloqueada`);
+        if (byProf) parts.push(`${byProf} por prof. excluido`);
+        if (byPrefStrict) parts.push(`${byPrefStrict} no coinciden con prof. obligatorio (${esc(prefName)})`);
+        if (noSched) parts.push(`${noSched} sin horario`);
+        emptyReasons.push(`<li><b>${esc(code)}</b> (${esc(course.name)}): 0 grupos válidos (${parts.join(', ')}).</li>`);
+      } else {
+        pools.push({ code, course, valid });
+      }
+    }
+
+    if (emptyReasons.length) {
+      autoResultsEl.innerHTML = `<div class="res-empty err">
+        <h3>No hay grupos disponibles con esos filtros</h3>
+        Relaja días, franja horaria o profesores (excluidos/obligatorios) en:
+        <ul>${emptyReasons.join('')}</ul>
+      </div>`;
+      autoSummaryEl.textContent = `Faltan grupos válidos en ${emptyReasons.length} materia(s).`;
+      return;
+    }
+
+    // Heurística MRV: empezar por materias con menos opciones (poda más rápido)
+    pools.sort((a, b) => a.valid.length - b.valid.length);
+
+    // Prioriza siempre los grupos con profesor deseado ANTES de deduplicar horarios
+    for (const p of pools) {
+      const sorted = p.valid.slice().sort((a, b) => b.prefScore - a.prefScore);
+      const unique = [];
+      const dups = [];
+      const seenKey = new Set();
+      for (const item of sorted) {
+        const k = `${item.schedKey}#${item.prefScore}`;
+        if (!seenKey.has(k)) { seenKey.add(k); unique.push(item); }
+        else dups.push(item);
+      }
+      // Si hay prof. deseado, no deja fuera ningún grupo que coincida con él
+      const preferred = unique.filter(x => x.prefScore > 0);
+      const others = unique.filter(x => x.prefScore === 0);
+      p.searchList = preferred.concat(others, dups.slice(0, Math.max(0, 40 - unique.length)));
+    }
+
+    const MAX_SOLS = 50;
+    const MAX_NODES = 75000;
+    let nodes = 0;
+    const solutions = [];
+    const cur = [];
+    const curSess = [];
+
+    function conflictsWithCurrent(sessArr) {
+      for (const a of sessArr) {
+        for (const b of curSess) {
+          if (a.d === b.d && a.s < b.e && b.s < a.e) return true;
+        }
+      }
+      return false;
+    }
+
+    function dfs(idx) {
+      if (solutions.length >= MAX_SOLS || nodes >= MAX_NODES) return;
+      if (idx === pools.length) {
+        solutions.push(evaluateCombo([...cur], totalPrefCourses));
+        return;
+      }
+      const list = pools[idx].searchList;
+      for (const item of list) {
+        nodes++;
+        if (nodes > MAX_NODES) return;
+        if (autoState.noConflict && conflictsWithCurrent(item.sess)) continue;
+        cur.push(item);
+        for (const s of item.sess) curSess.push(s);
+        dfs(idx + 1);
+        curSess.length -= item.sess.length;
+        cur.pop();
+        if (solutions.length >= MAX_SOLS) return;
+      }
+    }
+
+    dfs(0);
+
+    if (!solutions.length) {
+      autoResultsEl.innerHTML = `<div class="res-empty err">
+        <h3>Sin combinaciones libres de choques</h3>
+        Todas las combinaciones entre las ${pools.length} materias chocan entre sí con tus filtros actuales.${autoState.prefStrict && totalPrefCourses ? ' Prueba desmarcando <b>Obligatorio</b> en profesor deseado para ver alternativas.' : ''} También puedes ampliar días/horas o desactivar <b>Evitar choques</b>.
+      </div>`;
+      autoSummaryEl.textContent = '0 combinaciones encontradas.';
+      return;
+    }
+
+    const sortKey = autoState.sort;
+    solutions.sort((a, b) => {
+      if (a.conflicts !== b.conflicts) return a.conflicts - b.conflicts;
+      if (b.prefScore !== a.prefScore) return b.prefScore - a.prefScore;
+      if (sortKey === 'days') return a.days - b.days || a.gaps - b.gaps || a.maxEnd - b.maxEnd;
+      if (sortKey === 'early') return a.maxEnd - b.maxEnd || a.gaps - b.gaps || a.days - b.days;
+      if (sortKey === 'late') return b.minStart - a.minStart || b.avgStart - a.avgStart || a.gaps - b.gaps;
+      return a.gaps - b.gaps || a.days - b.days || a.maxEnd - b.maxEnd;
+    });
+
+    const shown = solutions.slice(0, 15);
+    const orderedCodes = [...codes].sort();
+    const truncated = nodes >= MAX_NODES || solutions.length >= MAX_SOLS;
+    autoSummaryEl.textContent = `${shown.length} opción(es) mostrada(s)${truncated ? ' (muestra priorizada)' : ` de ${solutions.length}`}.`;
+
+    const showSun = shown.some(r => r.sess.some(s => s.d === 6));
+    const mwDays = showSun ? 7 : 6;
+
+    autoResultsEl.innerHTML = shown.map((r, i) => {
+      const spanMin = Math.max(60, (ABS_MAX_H - ABS_MIN_H) * 60);
+      const miniCols = Array.from({ length: mwDays }, (_, d) => {
+        const blocks = r.chosen.flatMap(item =>
+          item.sess.filter(s => s.d === d).map(s => {
+            const top = ((s.s - ABS_MIN_H * 60) / spanMin * 100).toFixed(1);
+            const h = Math.max(8, ((s.e - s.s) / spanMin * 100)).toFixed(1);
+            return `<span class="mw-blk" style="top:${top}%;height:${h}%;background:${colorOf(item.code, orderedCodes)}"></span>`;
+          })
+        ).join('');
+        return `<div class="mw-col"><div class="mw-head">${DAY_ABBR[d]}</div><div class="mw-track">${blocks}</div></div>`;
+      }).join('');
+
+      const rows = r.chosen.slice().sort((a, b) => a.code.localeCompare(b.code)).map(item => {
+        const prof = profSummary(item.code, item.g.name);
+        const times = item.sess.slice().sort((a, b) => a.d - b.d || a.s - b.s)
+          .map(s => `${DAY_ABBR[s.d]} ${s.start}`).join(' · ');
+        const isPrefHit = item.prefScore > 0;
+        return `<div class="res-row${isPrefHit ? ' pref' : ''}">
+          <span class="leg-swatch" style="background:${colorOf(item.code, orderedCodes)}"></span>
+          <span><b>${esc(item.code)}</b> G.${esc(item.g.name.split('-')[0])} · ${esc(times)}${prof ? `<span class="rp">${isPrefHit ? '★ ' : ''}${esc(prof)}</span>` : ''}</span>
+        </div>`;
+      }).join('');
+
+      const hrs = r.totalMins / 60;
+      const prefBadge = r.totalPrefCourses
+        ? `<span class="res-badge ${r.prefMatches === r.totalPrefCourses ? 'ok' : 'star'}">★ ${r.prefMatches}/${r.totalPrefCourses} prof. pref.</span>`
+        : '';
+      return `<div class="res-card">
+        <div class="res-top">
+          <span class="res-rank">#${i + 1}</span>
+          ${prefBadge}
+          <span class="res-badge">${r.days} día${r.days === 1 ? '' : 's'}</span>
+          <span class="res-badge">${hrs % 1 ? hrs.toFixed(1) : hrs} h/sem</span>
+          <span class="res-badge${r.gaps === 0 ? ' ok' : ''}">${r.gaps === 0 ? 'Sin huecos' : fmtDur(r.gaps) + ' huecos'}</span>
+          <span class="res-badge">${fmtMin(r.minStart)}–${fmtMin(r.maxEnd)}</span>
+          ${r.conflicts ? `<span class="res-badge bad">${r.conflicts} choque(s)</span>` : ''}
+          <span class="spacer"></span>
+          <button type="button" class="primary sm" data-apply="${i}">Aplicar</button>
+        </div>
+        <div class="mini-week" style="--mw-days:${mwDays}">${miniCols}</div>
+        <div class="res-list">${rows}</div>
+      </div>`;
+    }).join('');
+
+    autoResultsEl.querySelectorAll('button[data-apply]').forEach(btn => {
+      btn.onclick = () => {
+        const sol = shown[Number(btn.dataset.apply)];
+        selection = {};
+        for (const item of sol.chosen) selection[item.code] = item.g.name;
+        openCourses = new Set(Object.keys(selection));
+        persist();
+        renderAll();
+        closeAutoModal();
+        setMobileView('calendar');
+      };
+    });
+  }
+
+  /* ---------- Eventos ---------- */
+  searchEl.addEventListener('input', renderList);
+  tabAllEl.onclick = () => { filterMode = 'all'; renderList(); };
+  tabWatchEl.onclick = () => { filterMode = 'watch'; renderList(); };
+  tabSelEl.onclick = () => { filterMode = 'sel'; renderList(); };
+
+  document.getElementById('btnSideFilter').onclick = () => {
+    sideFiltersOpen = !sideFiltersOpen;
+    document.getElementById('sideFiltersPanel').classList.toggle('show', sideFiltersOpen);
+    document.getElementById('btnSideFilter').classList.toggle('active', sideFiltersOpen || activeSideFilterCount() > 0);
+  };
+  document.getElementById('sfStartH').onchange = e => {
+    sideFilters.startH = Number(e.target.value);
+    if (sideFilters.startH >= sideFilters.endH) sideFilters.endH = Math.min(22, sideFilters.startH + 1);
+    renderSideFilterControls();
+    renderList();
+  };
+  document.getElementById('sfEndH').onchange = e => {
+    sideFilters.endH = Number(e.target.value);
+    if (sideFilters.endH <= sideFilters.startH) sideFilters.startH = Math.max(6, sideFilters.endH - 1);
+    renderSideFilterControls();
+    renderList();
+  };
+  document.getElementById('sfNoConflict').onchange = e => { sideFilters.noConflict = e.target.checked; renderList(); };
+  document.getElementById('sfOnlyProf').onchange = e => { sideFilters.onlyProf = e.target.value; renderList(); };
+  document.getElementById('sfExclProf').onchange = e => { sideFilters.exclProf = e.target.value; renderList(); };
+  document.getElementById('sfClearBtn').onclick = resetSideFilters;
+  document.getElementById('sfResetInline').onclick = resetSideFilters;
+
+  document.getElementById('mnavCourses').onclick = () => setMobileView('courses');
+  document.getElementById('mnavCalendar').onclick = () => setMobileView('calendar');
+  document.getElementById('mnavAuto').onclick = openAutoModal;
+
+  document.getElementById('btnAuto').onclick = openAutoModal;
+  document.getElementById('btnAutoEmpty').onclick = openAutoModal;
+  document.getElementById('btnAutoClose').onclick = closeAutoModal;
+  autoModal.addEventListener('click', e => { if (e.target === autoModal) closeAutoModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && autoModal.classList.contains('show')) closeAutoModal(); });
+
+  autoCourseSearch.addEventListener('input', renderAutoCourseList);
+  autoProfSearch.addEventListener('input', renderAutoProfList);
+  document.getElementById('autoUseWatch').onclick = () => {
+    autoState.courses = new Set([...watchlist]);
+    renderAutoCourseList();
+    renderAutoPrefList();
+    renderAutoProfList();
+  };
+  document.getElementById('autoUseSelected').onclick = () => {
+    autoState.courses = new Set(Object.keys(selection));
+    renderAutoCourseList();
+    renderAutoPrefList();
+    renderAutoProfList();
+  };
+  document.getElementById('autoClearCourses').onclick = () => {
+    autoState.courses.clear();
+    autoState.prefProfs = {};
+    renderAutoCourseList();
+    renderAutoPrefList();
+    renderAutoProfList();
+  };
+  document.getElementById('autoClearPrefs').onclick = () => {
+    autoState.prefProfs = {};
+    renderAutoPrefList();
+    renderList();
+  };
+  document.getElementById('autoPrefStrict').onchange = e => {
+    autoState.prefStrict = e.target.checked;
+  };
+  document.getElementById('autoClearProfs').onclick = () => {
+    autoState.exclProfs.clear();
+    renderAutoProfList();
+    updateAutoCourseCount();
+  };
+  document.getElementById('autoStartH').onchange = e => { autoState.startH = Number(e.target.value); };
+  document.getElementById('autoEndH').onchange = e => { autoState.endH = Number(e.target.value); };
+  document.getElementById('autoBlockToggle').onchange = e => {
+    autoState.blockOn = e.target.checked;
+    document.getElementById('autoBlockRow').style.display = autoState.blockOn ? 'flex' : 'none';
+  };
+  document.getElementById('autoBlockFrom').onchange = e => { autoState.blockFrom = Number(e.target.value); };
+  document.getElementById('autoBlockTo').onchange = e => { autoState.blockTo = Number(e.target.value); };
+  document.getElementById('autoNoConflict').onchange = e => { autoState.noConflict = e.target.checked; };
+  document.getElementById('autoSort').onchange = e => { autoState.sort = e.target.value; };
+  document.getElementById('btnAutoRun').onclick = runAutoScheduler;
+
+  document.getElementById('btnCompact').onclick = () => {
+    density = 'compact';
+    localStorage.setItem(DENSITY_KEY, density);
+    syncDensityButtons();
+    renderCalendar();
+  };
+  document.getElementById('btnNormal').onclick = () => {
+    density = 'normal';
+    localStorage.setItem(DENSITY_KEY, density);
+    syncDensityButtons();
+    renderCalendar();
+  };
+
+  window.addEventListener('beforeprint', () => { isPrinting = true; renderCalendar(); });
+  window.addEventListener('afterprint', () => { isPrinting = false; renderCalendar(); });
+
+  document.getElementById('btnPrint').onclick = () => {
+    isPrinting = true;
+    renderCalendar();
+    window.print();
+    setTimeout(() => { isPrinting = false; renderCalendar(); }, 250);
+  };
+
+  document.getElementById('btnClear').onclick = () => {
+    if (!Object.keys(selection).length) return;
+    if (confirm('¿Quitar todas las materias seleccionadas?')) {
+      selection = {};
+      persist();
+      renderAll();
+    }
+  };
+
+  syncDensityButtons();
+  loadCareerState();
+  populateCareerSelect();
+  renderSideFilterControls();
+  renderAll();
+})();
+</script>
+</body>
+</html>
