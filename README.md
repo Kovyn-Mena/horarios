@@ -8,7 +8,7 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
 
 - **Multicarrera** con selector en el encabezado y guardado independiente en `localStorage`:
   - **Ingeniería de Sistemas** — 53 materias, 512 grupos, 770 sesiones (con estimación de docente probable basada en `2026-1` y `2026-2`).
-  - **Licenciatura en Artes** — 16 materias, 138 grupos, 152 sesiones.
+  - **Licenciatura en Artes** — 16 materias, 138 grupos, 152 sesiones (con estimación de docente probable en los 28 grupos propios basada en `2026-1` y `2026-2`, 0 `C.C.` faltantes).
   - **Contaduría Pública** — 56 materias, 427 grupos, 578 sesiones (incluye `SS-INF1` y `SS-INF2`).
 - **Búsqueda y filtros en el panel lateral (armado manual)**:
   - Busca por **código, nombre de materia o profesor / `C.C.`** (si escribes un profesor, filtra directo sus grupos).
@@ -88,6 +88,8 @@ node parser.js semestre.txt historial/2027-1.json
 
 # 2. (Opcional) Actualiza nombres.json desde el PDF con el índice de docentes (requiere pdftotext):
 python3 tools/extraer_nombres.py semestre.pdf
+# Para otra carrera (ej. Artes):
+python3 tools/extraer_nombres.py --out carreras/artes/historial/nombres.json "arte 2026-1 pdf.pdf" "arte 2026-2 pdf.pdf"
 
 # 3. Regenera todo:
 node actualizar.js
