@@ -99,9 +99,10 @@ if (require.main === module) {
   // Para historial: node parser.js semestre.txt historial/2026-1.json
   const INPUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, 'MATERIAS.txt');
   const HIST_OUT = process.argv[3] ? path.resolve(process.argv[3]) : null;
+  const PROGRAM = process.argv[4] || 'INGENIERIA DE SISTEMAS';
   const histPeriodMatch = HIST_OUT && path.basename(HIST_OUT).match(/(\d{4}-\d)/);
   const { data: out } = parseFile(INPUT, {
-    program: 'INGENIERIA DE SISTEMAS',
+    program: PROGRAM,
     period: histPeriodMatch ? histPeriodMatch[1] : null,
   });
 
