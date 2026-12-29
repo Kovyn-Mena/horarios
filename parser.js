@@ -63,7 +63,7 @@ function parseHtml(html, { program = 'INGENIERIA DE SISTEMAS', period = null, qu
         const key = gname.replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim();
         if (!groups[key]) groups[key] = { name: key, teacher: teacher || '', teachers: [], sessions: [], start: dstart || '', end: dend || '' };
         for (const t of [teacher, ...extra]) if (t && !groups[key].teachers.includes(t)) groups[key].teachers.push(t);
-        groups[key].sessions.push({ day, dayIdx, room: room || '', start: tstart || '', end: tend || '' });
+        groups[key].sessions.push({ day, dayIdx: dayIdx % 7, room: room || '', start: tstart || '', end: tend || '' });
       }
       dayIdx++;
     }

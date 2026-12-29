@@ -3,9 +3,12 @@
 //
 // Usos:
 //   node actualizar.js                                 -> regenera todas las carreras que tengan MATERIAS.txt
-//   node actualizar.js sistemas "../nuevo sistemas.txt" -> reemplaza Sistemas, muestra diff y regenera
-//   node actualizar.js artes "../nuevo arte.txt"        -> reemplaza Artes, muestra diff y regenera
-//   node actualizar.js contaduria "../contaduria.txt"   -> activa/actualiza Contaduría Pública y regenera
+//   node actualizar.js sistemas "../nuevo sistemas.txt"     -> reemplaza Sistemas, muestra diff y regenera
+//   node actualizar.js artes "../nuevo arte.txt"            -> reemplaza Artes, muestra diff y regenera
+//   node actualizar.js contaduria "../contaduria.txt"       -> actualiza Contaduría Pública y regenera
+//   node actualizar.js ambiental "../ambiental.txt"         -> actualiza Ing. Ambiental y Sanitaria
+//   node actualizar.js electronica "../electronica.txt"     -> actualiza Ing. Electrónica
+//   node actualizar.js derecho "../derecho.txt"             -> actualiza Derecho
 //   (añade --force si de verdad necesitas cargar un archivo idéntico al de otra carrera)
 const fs = require('fs');
 const path = require('path');

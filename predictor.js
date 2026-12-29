@@ -14,8 +14,12 @@ const sig = g => g.sessions.map(s => `${s.dayIdx}|${s.start}|${s.end}`).sort().j
 const realTeachers = g => (g.teachers && g.teachers.length ? g.teachers : [g.teacher]).filter(t => t && t !== 'NDOC');
 
 const SMALL = new Set(['de', 'del', 'la', 'las', 'los', 'y']);
-const pretty = raw => raw.replace(/\s+\./g, '').replace(/\./g, '. ').replace(/\s+/g, ' ').trim().toLowerCase()
-  .split(' ').map((w, i) => (i > 0 && SMALL.has(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+const ROMAN = new Set(['ii', 'iii', 'iv', 'vi', 'vii', 'viii', 'ix']);
+const pretty = raw => raw.replace(/\s*\./g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
+  .split(' ').map((w, i) => {
+    if (ROMAN.has(w)) return w.toUpperCase();
+    return (i > 0 && SMALL.has(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1);
+  }).join(' ');
 
 function computePredictions(target, histDir) {
   if (!fs.existsSync(histDir)) return null;
