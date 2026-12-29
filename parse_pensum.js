@@ -17,6 +17,7 @@ const CAREER_PATHS = {
   ambiental: { out: 'carreras/ambiental/creditos.json', horarios: 'carreras/ambiental/horarios.json', label: 'Ingeniería Ambiental y Sanitaria' },
   electronica: { out: 'carreras/electronica/creditos.json', horarios: 'carreras/electronica/horarios.json', label: 'Ingeniería Electrónica' },
   derecho: { out: 'carreras/derecho/creditos.json', horarios: 'carreras/derecho/horarios.json', label: 'Derecho' },
+  agroindustrial: { out: 'carreras/agroindustrial/creditos.json', horarios: 'carreras/agroindustrial/horarios.json', label: 'Ingeniería Agroindustrial' },
 };
 
 function parsePensumHtml(html) {
