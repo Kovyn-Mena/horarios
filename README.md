@@ -12,6 +12,7 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
   - **Contaduría Pública** — 56 materias, 427 grupos, 578 sesiones (incluye `SS-INF1` y `SS-INF2`, con estimación de docente probable en 303 grupos basada en `2026-1` y `2026-2`).
   - **Ingeniería Ambiental y Sanitaria** — 64 materias, 577 grupos, 844 sesiones (con estimación de docente probable en 320 grupos basada en `2026-1` y `2026-2`).
   - **Ingeniería Electrónica** — 59 materias, 468 grupos, 683 sesiones (con estimación de docente probable en 201 grupos basada en `2026-1` y `2026-2`).
+  - **Derecho** — 72 materias, 546 grupos, 599 sesiones (con estimación de docente probable en 302 grupos basada en `2026-1` y `2026-2`).
 - **Búsqueda y filtros en el panel lateral (armado manual)**:
   - Busca por **código, nombre de materia o profesor / `C.C.`** (si escribes un profesor, filtra directo sus grupos).
   - Marca materias con **★** para crear tu lista **`★ Ver`** y ver solo las materias que quieres comparar manualmente (guardada por carrera en `localStorage`).
@@ -61,6 +62,7 @@ node actualizar.js artes "ruta/nuevo-arte.txt"
 node actualizar.js contaduria "ruta/nuevo-contaduria.txt"
 node actualizar.js ambiental "ruta/nuevo-ambiental.txt"
 node actualizar.js electronica "ruta/nuevo-electronica.txt"
+node actualizar.js derecho "ruta/nuevo-derecho.txt"
 
 # O regenerar todas las carreras ya guardadas:
 node actualizar.js
@@ -74,9 +76,9 @@ node actualizar.js
 
 Luego solo haces `git add . && git commit -m "Actualizar oferta 2027-1" && git push` y GitHub Pages se actualiza automáticamente.
 
-## Docente probable (las 5 carreras)
+## Docente probable (las 6 carreras)
 
-Mientras Academusoft no publique los docentes definitivos de `2027-1`, los grupos propios de **Ingeniería de Sistemas**, **Licenciatura en Artes**, **Contaduría Pública**, **Ingeniería Ambiental y Sanitaria** e **Ingeniería Electrónica** muestran una estimación calculada con sus historiales de `2026-1` y `2026-2`:
+Mientras Academusoft no publique los docentes definitivos de `2027-1`, los grupos propios de **Ingeniería de Sistemas**, **Licenciatura en Artes**, **Contaduría Pública**, **Ingeniería Ambiental y Sanitaria**, **Ingeniería Electrónica** y **Derecho** muestran una estimación calculada con sus historiales de `2026-1` y `2026-2`:
 
 - Todos los semestres en `historial/` pesan por igual.
 - Señal principal: **mismo grupo + mismo horario** en la misma materia. Si solo coincide el horario o el nombre del grupo, pesa menos. Si cambió el docente entre semestres, muestra hasta dos candidatos.
@@ -113,6 +115,7 @@ node actualizar.js
 | `carreras/contaduria/` | Datos e historial de Contaduría Pública |
 | `carreras/ambiental/` | Datos e historial de Ingeniería Ambiental y Sanitaria |
 | `carreras/electronica/` | Datos e historial de Ingeniería Electrónica |
+| `carreras/derecho/` | Datos e historial de Derecho |
 | `tools/extraer_nombres.py` | Extrae `cédula → nombre` desde los PDF oficiales |
 | `.nojekyll`, `.gitignore` | Configuración lista para GitHub Pages y limpieza de archivos crudos |
 
