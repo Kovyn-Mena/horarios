@@ -1360,7 +1360,7 @@
   .res-badge.star { background: rgba(245, 158, 11, .2); color: #fcd34d; }
   .res-row.pref { background: rgba(16, 185, 129, .12); border-color: rgba(52, 211, 153, .38); }
 
-  @media (max-width: 860px) {
+  @media screen and (max-width: 860px) {
     .sf-row select, .pref-item select { font-size: 16px; }
   }
 </style>
@@ -1486,8 +1486,8 @@
       </div>
       <h2>Arma tu horario semanal</h2>
       Selecciona materias en la lista o usa el generador automático para encontrar combinaciones sin choques según tus días, horas y profesores.
-      <div class="empty-cta">
-        <button class="auto-btn" id="btnAutoEmpty" type="button">Probar auto-armado</button>
+      <div class="empty-cta no-print">
+        <button class="auto-btn no-print" id="btnAutoEmpty" type="button">Probar auto-armado</button>
       </div>
     </div>
     <div class="cal-card" id="calCard" style="display:none">
@@ -1720,6 +1720,7 @@
     const m = toMin(t) + 1;
     return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   };
+  const shortGroup = gname => String(gname || '').split(/[-–]/)[0].trim();
   const fmtH = h => `${String(h).padStart(2, '0')}:00`;
   const fmtMin = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
   const fmtDur = mins => {
@@ -1759,6 +1760,7 @@
     } catch (e) {}
 
     openCourses = new Set(Object.keys(selection));
+    previewGroup = null;
 
     // Reinicia filtros específicos de carrera (los docentes cambian entre carreras)
     sideFilters.days = new Set([0, 1, 2, 3, 4, 5, 6]);
@@ -2086,7 +2088,7 @@
           <div class="cname" title="${esc(c.name)}">${esc(c.name)}</div>
         </div>
         <span class="badge ${selGroup ? 'sel' : ''}" ${col ? `style="--sel-color:${col}"` : ''}>
-          ${selGroup ? 'G. ' + esc(selGroup.split('-')[0]) : `${filteredGroups.length}${filteredGroups.length !== c.groups.length ? '/' + c.groups.length : ''} gr.`}
+          ${selGroup ? 'G. ' + esc(shortGroup(selGroup)) : `${filteredGroups.length}${filteredGroups.length !== c.groups.length ? '/' + c.groups.length : ''} gr.`}
         </span>
         <span class="chev">▶</span>`;
       const pinBtn = head.querySelector('.pin-btn');
@@ -2225,7 +2227,7 @@
     const bar = document.getElementById('conflictBar');
     if (pairs.length) {
       const msgs = pairs.map(([a, b]) =>
-        `${a.code} (G.${a.gname.split('-')[0]}) y ${b.code} (G.${b.gname.split('-')[0]}) el ${DAYS[a.dayIdx]} ${Math.max(a.startMin, b.startMin) === a.startMin ? a.start : b.start}`
+        `${a.code} (G.${shortGroup(a.gname)}) y ${b.code} (G.${shortGroup(b.gname)}) el ${DAYS[a.dayIdx]} ${Math.max(a.startMin, b.startMin) === a.startMin ? a.start : b.start}`
       );
       bar.innerHTML = `<span>⚠ Choques detectados:</span> ${msgs.map(esc).join(' · ')}`;
       bar.classList.add('show');
@@ -2316,7 +2318,7 @@
         html += `<div class="block${bad.has(i) ? ' conflict' : ''}${tiny ? ' tiny' : ''}${short ? ' short' : ''}${narrow ? ' narrow' : ''}" data-code="${esc(s.code)}" title="${esc(tip)}"
                    style="top:${top}px;height:${height}px;background:${c};
                           left:calc(${col * w}% + 2px);right:auto;width:calc(${w}% - 4px)">
-            <div class="bhead"><span>${esc(s.code)} · G.${esc(s.gname.split('-')[0])}</span><span class="btime">${esc(s.start)}</span></div>
+            <div class="bhead"><span>${esc(s.code)} · G.${esc(shortGroup(s.gname))}</span><span class="btime">${esc(s.start)}</span></div>
             <div class="bname">${esc(s.cname)}</div>
             <div class="broom">${esc(s.room)}</div>
           </div>`;
@@ -2331,7 +2333,7 @@
         const short = !tiny && height < 52;
         html += `<div class="block preview${ps.clashes ? ' conflict' : ''}${tiny ? ' tiny' : ''}${short ? ' short' : ''}"
                    style="top:${top}px;height:${height}px;left:2px;right:2px">
-            <div class="bhead"><span>${ps.clashes ? '⚠ ' : ''}${esc(ps.code)} · G.${esc(ps.gname.split('-')[0])}</span><span class="btime">${esc(ps.start)}</span></div>
+            <div class="bhead"><span>${ps.clashes ? '⚠ ' : ''}${esc(ps.code)} · G.${esc(shortGroup(ps.gname))}</span><span class="btime">${esc(ps.start)}</span></div>
             <div class="bname">${esc(ps.cname)}</div>
             <div class="broom">${esc(ps.room)}</div>
           </div>`;
@@ -2361,7 +2363,7 @@
       const prof = profSummary(code, gname);
       return `<div class="leg-item">
         <span class="leg-swatch" style="background:${colorOf(code)}"></span>
-        <span><b>${esc(code)}</b> G.${esc(gname.split('-')[0])} · ${esc(course ? course.name : '')}` +
+        <span><b>${esc(code)}</b> G.${esc(shortGroup(gname))} · ${esc(course ? course.name : '')}` +
         (prof ? ` <span class="leg-prof">(${esc(prof)})</span>` : '') +
         `</span></div>`;
     }).join('');
@@ -2862,7 +2864,7 @@
         const isPrefHit = item.prefScore > 0;
         return `<div class="res-row${isPrefHit ? ' pref' : ''}">
           <span class="leg-swatch" style="background:${colorOf(item.code, orderedCodes)}"></span>
-          <span><b>${esc(item.code)}</b> G.${esc(item.g.name.split('-')[0])} · ${esc(times)}${prof ? `<span class="rp">${isPrefHit ? '★ ' : ''}${esc(prof)}</span>` : ''}</span>
+          <span><b>${esc(item.code)}</b> G.${esc(shortGroup(item.g.name))} · ${esc(times)}${prof ? `<span class="rp">${isPrefHit ? '★ ' : ''}${esc(prof)}</span>` : ''}</span>
         </div>`;
       }).join('');
 
@@ -2893,6 +2895,7 @@
         selection = {};
         for (const item of sol.chosen) selection[item.code] = item.g.name;
         openCourses = new Set(Object.keys(selection));
+    previewGroup = null;
         persist();
         renderAll();
         closeAutoModal();

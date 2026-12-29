@@ -7,7 +7,7 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
 ## Qué incluye
 
 - **Multicarrera** con selector en el encabezado y guardado independiente en `localStorage`:
-  - **Ingeniería de Sistemas** — 53 materias, 512 grupos, 770 sesiones (con estimación de docente probable basada en `2026-1` y `2026-2`).
+  - **Ingeniería de Sistemas** — 53 materias, 512 grupos, 770 sesiones (con estimación de docente probable en 303 grupos basada en `2026-1` y `2026-2`).
   - **Licenciatura en Artes** — 16 materias, 138 grupos, 152 sesiones (con estimación de docente probable en los 28 grupos propios basada en `2026-1` y `2026-2`, 0 `C.C.` faltantes).
   - **Contaduría Pública** — 56 materias, 427 grupos, 578 sesiones (incluye `SS-INF1` y `SS-INF2`, con estimación de docente probable en 303 grupos basada en `2026-1` y `2026-2`).
   - **Ingeniería Ambiental y Sanitaria** — 64 materias, 577 grupos, 844 sesiones (con estimación de docente probable en 320 grupos basada en `2026-1` y `2026-2`).
@@ -111,7 +111,7 @@ node actualizar.js
 | `parser.js` | Parser HTML de Academusoft (soporta códigos con guión como `SS-INF1`) |
 | `predictor.js` | Cálculo de docente probable |
 | `MATERIAS.txt`, `horarios.js/json`, `docentes.js`, `historial/` | Datos e historial de Ingeniería de Sistemas |
-| `carreras/artes/` | Datos de Licenciatura en Artes |
+| `carreras/artes/` | Datos e historial de Licenciatura en Artes |
 | `carreras/contaduria/` | Datos e historial de Contaduría Pública |
 | `carreras/ambiental/` | Datos e historial de Ingeniería Ambiental y Sanitaria |
 | `carreras/electronica/` | Datos e historial de Ingeniería Electrónica |
