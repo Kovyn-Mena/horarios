@@ -11,7 +11,7 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
   - **Licenciatura en Artes** — 16 materias, 138 grupos, 152 sesiones (con estimación de docente probable en los 28 grupos propios basada en `2026-1` y `2026-2`, 0 `C.C.` faltantes).
   - **Contaduría Pública** — 56 materias, 427 grupos, 578 sesiones (incluye `SS-INF1` y `SS-INF2`, con estimación de docente probable en 303 grupos basada en `2026-1` y `2026-2`).
   - **Ingeniería Ambiental y Sanitaria** — 64 materias, 577 grupos, 844 sesiones (con estimación de docente probable en 320 grupos basada en `2026-1` y `2026-2`).
-  - **Ingeniería Electrónica** — 59 materias, 468 grupos, 683 sesiones (con estimación de docente probable en 201 grupos basada en `2026-1` y `2026-2`; pendiente sumar sus 2 PDFs para reemplazar las 42 cédulas `C.C.` propias).
+  - **Ingeniería Electrónica** — 59 materias, 468 grupos, 683 sesiones (con estimación de docente probable en 201 grupos basada en `2026-1` y `2026-2`).
 - **Búsqueda y filtros en el panel lateral (armado manual)**:
   - Busca por **código, nombre de materia o profesor / `C.C.`** (si escribes un profesor, filtra directo sus grupos).
   - Marca materias con **★** para crear tu lista **`★ Ver`** y ver solo las materias que quieres comparar manualmente (guardada por carrera en `localStorage`).
