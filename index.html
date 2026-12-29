@@ -978,57 +978,74 @@
   /* ---------- Navegación inferior en móvil ---------- */
   #mobileNav { display: none; }
 
-  /* ---------- Impresión / PDF horizontal, compacto y modo noche ---------- */
-  @page { size: landscape; margin: 0; background: #070812; }
+  /* ---------- Impresión / PDF horizontal, vectorial puro y modo noche ---------- */
+  @page { size: landscape; margin: 0; background: #080a16; }
   @media print {
     :root { color-scheme: dark; }
     * {
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      filter: none !important;
+      text-shadow: none !important;
     }
     html {
       width: 100% !important;
       height: 100% !important;
       overflow: visible !important;
-      background: #070812 !important;
+      background: #080a16 !important;
     }
     body {
       width: 100% !important;
       min-height: 100% !important;
       height: auto !important;
       overflow: visible !important;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(124, 58, 237, .24) 0%, transparent 46%),
-        radial-gradient(circle at 88% 8%, rgba(37, 99, 235, .2) 0%, transparent 44%),
-        #070812 !important;
+      background: #080a16 !important;
       color: #edf0ff !important;
       display: flex !important;
       flex-direction: column !important;
       gap: 7px !important;
       padding: 7mm 8mm !important;
+      -webkit-font-smoothing: auto !important;
     }
     aside, .no-print, #conflictBar, #autoModal, #mobileNav { display: none !important; }
 
     header {
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      border: 1px solid #2a3156 !important;
-      border-radius: 10px !important;
+      border: 1px solid #2e3761 !important;
+      border-top: 3px solid #7c3aed !important;
+      border-radius: 9px !important;
       padding: 7px 14px !important;
-      background: #0f1224 !important;
+      background: #10142a !important;
       color: #edf0ff !important;
       flex-wrap: nowrap !important;
       margin: 0 !important;
     }
-    header::before { border-radius: 10px 10px 0 0; }
+    header::before { display: none !important; }
     header .spacer { display: block !important; flex: 1 !important; }
     .brand { flex: 0 1 auto !important; }
-    .brand-icon { width: 28px !important; height: 28px !important; border-radius: 8px !important; box-shadow: none !important; }
+    .brand-icon {
+      width: 28px !important;
+      height: 28px !important;
+      border-radius: 7px !important;
+      background: #6d28d9 !important;
+      color: #ffffff !important;
+    }
     .brand h1 { font-size: 14px !important; color: #edf0ff !important; }
-    .brand .sub { font-size: 10px !important; max-width: none !important; color: #94a0c6 !important; }
-    .period-pill { background: rgba(139, 92, 246, .24) !important; color: #c4b5fd !important; border: 1px solid rgba(167, 139, 250, .35) !important; }
-    .stat-pill { background: #151933 !important; color: #94a0c6 !important; border: 1px solid #262c4d !important; font-size: 10.5px !important; padding: 3px 9px !important; }
+    .brand .sub { font-size: 10px !important; max-width: none !important; color: #9aa7d1 !important; }
+    .period-pill {
+      background: #282052 !important;
+      color: #d4c8ff !important;
+      border: 1px solid #5b4b9e !important;
+    }
+    .stat-pill {
+      background: #161b36 !important;
+      color: #9aa7d1 !important;
+      border: 1px solid #2e3761 !important;
+      font-size: 10.5px !important;
+      padding: 3px 9px !important;
+    }
     .stat-pill b { color: #edf0ff !important; }
     .print-stats { display: inline-flex !important; }
 
@@ -1047,11 +1064,10 @@
       gap: 7px !important;
     }
     .cal-card {
-      box-shadow: none !important;
-      border: 1px solid #2a3156 !important;
-      border-radius: 10px !important;
+      border: 1px solid #2e3761 !important;
+      border-radius: 9px !important;
       overflow: hidden !important;
-      background: #0d1022 !important;
+      background: #0e1226 !important;
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -1059,65 +1075,74 @@
       display: grid !important;
       min-width: 0 !important;
       width: 100% !important;
-      grid-template-columns: 44px repeat(var(--ndays, 6), minmax(0, 1fr)) !important;
-      background: #0d1022 !important;
+      grid-template-columns: 46px repeat(var(--ndays, 6), minmax(0, 1fr)) !important;
+      background: #0e1226 !important;
     }
     .cal-corner, .cal-dayhead { position: static !important; }
     .cal-times {
       position: relative !important;
       left: auto !important;
-      background: #0b0e1e !important;
-      border-right: 1px solid #2a3156 !important;
+      background: #0b0e1f !important;
+      border-right: 1px solid #2e3761 !important;
     }
     .cal-corner, .cal-dayhead {
-      padding: 5px 3px !important;
+      padding: 6px 3px !important;
       font-size: 10.5px !important;
-      background: linear-gradient(180deg, #1b2142 0%, #131730 100%) !important;
-      color: #e2e8ff !important;
-      border-bottom: 1px solid #2a3156 !important;
-      border-right: 1px solid #21284a !important;
+      background: #181f3d !important;
+      color: #e6ecff !important;
+      border-bottom: 1px solid #2e3761 !important;
+      border-right: 1px solid #242c52 !important;
     }
-    .cal-dayhead .dcount { color: #94a0c6 !important; }
-    .cal-times .tlabel { color: #8c98c4 !important; font-size: 9px !important; }
-    .cal-day { background: #0d1022 !important; border-right: 1px solid #1e2444 !important; }
-    .hline { border-top-color: #1e2546 !important; }
+    .cal-dayhead .dcount { color: #9aa7d1 !important; }
+    .cal-times .tlabel { color: #95a3cc !important; font-size: 9.2px !important; }
+    .cal-day { background: #0e1226 !important; border-right: 1px solid #1f2648 !important; }
+    .hline { border-top: 1px solid #1f2648 !important; }
     .block {
-      box-shadow: none !important;
-      border: 1px solid rgba(255, 255, 255, .18) !important;
-      border-left: 3px solid rgba(255, 255, 255, .62) !important;
+      border: 1px solid #0e1226 !important;
+      border-left: 3px solid #ffffff !important;
       border-radius: 5px !important;
-      padding: 2px 4px !important;
-      color: #fff !important;
+      padding: 2.5px 5px !important;
+      color: #ffffff !important;
+      opacity: 1 !important;
     }
-    .block .bhead { font-size: 8.8px !important; }
-    .block .bhead .btime { font-size: 7.8px !important; opacity: 1 !important; }
-    .block .bname { font-size: 8px !important; opacity: 1 !important; }
-    .block .broom { font-size: 7.4px !important; opacity: .95 !important; }
+    .block.conflict {
+      border: 2px solid #f87171 !important;
+      border-left: 3px solid #f87171 !important;
+      outline: none !important;
+    }
+    .block .bhead { font-size: 9px !important; opacity: 1 !important; }
+    .block .bhead .btime { font-size: 8px !important; opacity: 1 !important; }
+    .block .bname {
+      font-size: 8.2px !important;
+      opacity: 1 !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+    }
+    .block.narrow .bname { font-size: 6.6px !important; }
+    .block .broom { font-size: 7.8px !important; opacity: 1 !important; }
 
     #legend.show {
       display: flex !important;
-      padding: 6px 8px !important;
+      padding: 6px 9px !important;
       gap: 4px 6px !important;
-      box-shadow: none !important;
       border-radius: 9px !important;
-      background: #0f1224 !important;
-      border: 1px solid #2a3156 !important;
+      background: #10142a !important;
+      border: 1px solid #2e3761 !important;
       page-break-inside: avoid;
       break-inside: avoid;
     }
     .leg-item {
-      padding: 2.5px 7px !important;
-      font-size: 8.2px !important;
-      background: #151933 !important;
+      padding: 3px 7px !important;
+      font-size: 8.4px !important;
+      background: #161b36 !important;
       color: #edf0ff !important;
-      border: 1px solid #2a3156 !important;
+      border: 1px solid #2e3761 !important;
     }
-    .leg-item .leg-prof { font-size: 7.5px !important; color: #94a0c6 !important; }
+    .leg-item .leg-prof { font-size: 7.8px !important; color: #9aa7d1 !important; }
     #emptyMsg {
-      background: #0f1224 !important;
-      border-color: #2a3156 !important;
-      color: #94a0c6 !important;
-      box-shadow: none !important;
+      background: #10142a !important;
+      border-color: #2e3761 !important;
+      color: #9aa7d1 !important;
     }
     #emptyMsg h2 { color: #edf0ff !important; }
   }
