@@ -35,7 +35,7 @@ function parsePensumHtml(html) {
     totalRows++;
     const code = tds[0].trim();
     const val = Number(tds[5]);
-    if (!code || !Number.isFinite(val) || val <= 0) {
+    if (!code || !Number.isFinite(val) || val < 0) {
       invalid++;
       continue;
     }

@@ -1753,8 +1753,9 @@
   function persistWatch() { localStorage.setItem(watchKey(), JSON.stringify([...watchlist])); }
 
   const courseCredits = code => {
-    const v = CREDITS && CREDITS[code];
-    return Number.isFinite(v) && v > 0 ? v : null;
+    if (!CREDITS || !(code in CREDITS)) return null;
+    const v = CREDITS[code];
+    return Number.isFinite(v) && v >= 0 ? v : null;
   };
   const sumCredits = codes => {
     let total = 0, known = 0, missing = 0;
