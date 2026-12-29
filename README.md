@@ -28,7 +28,7 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
   - Detecta y resalta choques en vivo.
   - Vista **móvil** con barra inferior (`Materias` / `Horario` / `Auto-armar`), soporte de `safe-area` para iPhone/Android y columna de horas fija al deslizar.
 - **Exportar a PDF / Imprimir**:
-  - Diseño horizontal (`landscape`), colores sólidos (`print-color-adjust: exact`), escala automática para caber en **una sola página** y leyenda compacta con código, grupo, nombre y docente.
+  - Diseño horizontal (`landscape`) con **fondo modo noche (dark aesthetic)** de borde a borde, colores sólidos (`print-color-adjust: exact`), escala automática para caber en **una sola página** y leyenda compacta con código, grupo, nombre y docente.
 
 ## Activar GitHub Pages
 

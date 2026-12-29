@@ -418,7 +418,7 @@
     flex-wrap: wrap;
     font-size: 12px;
     line-height: 1.25;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .group .gname-txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .group .warn {
@@ -464,7 +464,7 @@
     font-size: 11px;
     color: var(--muted);
     line-height: 1.42;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .group .prof b { color: var(--text); font-weight: 700; }
   .prof-pct {
@@ -605,7 +605,7 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .block .broom {
     font-size: 9.2px;
@@ -961,85 +961,153 @@
   /* ---------- Navegación inferior en móvil ---------- */
   #mobileNav { display: none; }
 
-  /* ---------- Impresión / PDF horizontal, compacto y colorido ---------- */
-  @page { size: landscape; margin: 7mm; }
+  /* ---------- Impresión / PDF horizontal, compacto y modo noche ---------- */
+  @page { size: landscape; margin: 0; background: #070812; }
   @media print {
-    :root { color-scheme: light; }
-    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #0f172a !important; }
+    :root { color-scheme: dark; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html {
+      width: 100% !important;
+      height: 100% !important;
+      overflow: visible !important;
+      background: #070812 !important;
+    }
+    body {
+      width: 100% !important;
+      min-height: 100% !important;
+      height: auto !important;
+      overflow: visible !important;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(124, 58, 237, .24) 0%, transparent 46%),
+        radial-gradient(circle at 88% 8%, rgba(37, 99, 235, .2) 0%, transparent 44%),
+        #070812 !important;
+      color: #edf0ff !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 7px !important;
+      padding: 7mm 8mm !important;
+    }
     aside, .no-print, #conflictBar, #autoModal, #mobileNav { display: none !important; }
+
     header {
       box-shadow: none !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 8px !important;
-      padding: 6px 12px !important;
-      margin-bottom: 6px !important;
-      background: #f8fafc !important;
-      color: #0f172a !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid #2a3156 !important;
+      border-radius: 10px !important;
+      padding: 7px 14px !important;
+      background: #0f1224 !important;
+      color: #edf0ff !important;
+      flex-wrap: nowrap !important;
+      margin: 0 !important;
     }
-    header::before { border-radius: 8px 8px 0 0; }
-    .brand-icon { width: 26px; height: 26px; border-radius: 7px; box-shadow: none; }
-    .brand h1 { font-size: 13.5px; color: #0f172a !important; }
-    .brand .sub { font-size: 10.5px; max-width: none; color: #475569 !important; }
-    .period-pill { background: #ede9fe !important; color: #5b21b6 !important; border-color: #ddd6fe !important; }
-    .stat-pill { background: #fff !important; color: #475569 !important; border-color: #cbd5e1 !important; }
-    .stat-pill b { color: #0f172a !important; }
+    header::before { border-radius: 10px 10px 0 0; }
+    header .spacer { display: block !important; flex: 1 !important; }
+    .brand { flex: 0 1 auto !important; }
+    .brand-icon { width: 28px !important; height: 28px !important; border-radius: 8px !important; box-shadow: none !important; }
+    .brand h1 { font-size: 14px !important; color: #edf0ff !important; }
+    .brand .sub { font-size: 10px !important; max-width: none !important; color: #94a0c6 !important; }
+    .period-pill { background: rgba(139, 92, 246, .24) !important; color: #c4b5fd !important; border: 1px solid rgba(167, 139, 250, .35) !important; }
+    .stat-pill { background: #151933 !important; color: #94a0c6 !important; border: 1px solid #262c4d !important; font-size: 10.5px !important; padding: 3px 9px !important; }
+    .stat-pill b { color: #edf0ff !important; }
     .print-stats { display: inline-flex !important; }
 
-    main { display: block !important; overflow: visible !important; }
-    #calWrap { padding: 0 !important; overflow: visible !important; gap: 6px !important; }
+    main {
+      display: block !important;
+      flex: none !important;
+      overflow: visible !important;
+      width: 100% !important;
+    }
+    #calWrap {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      gap: 7px !important;
+    }
     .cal-card {
       box-shadow: none !important;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 8px !important;
-      overflow: visible !important;
-      background: #fff !important;
+      border: 1px solid #2a3156 !important;
+      border-radius: 10px !important;
+      overflow: hidden !important;
+      background: #0d1022 !important;
       page-break-inside: avoid;
       break-inside: avoid;
     }
-    #calendar { min-width: 0 !important; grid-template-columns: 42px repeat(var(--ndays, 6), 1fr) !important; background: #fff !important; }
-    .cal-corner, .cal-dayhead, .cal-times { position: static !important; }
+    #calendar {
+      display: grid !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      grid-template-columns: 44px repeat(var(--ndays, 6), minmax(0, 1fr)) !important;
+      background: #0d1022 !important;
+    }
+    .cal-corner, .cal-dayhead { position: static !important; }
+    .cal-times {
+      position: relative !important;
+      left: auto !important;
+      background: #0b0e1e !important;
+      border-right: 1px solid #2a3156 !important;
+    }
     .cal-corner, .cal-dayhead {
       padding: 5px 3px !important;
       font-size: 10.5px !important;
-      background: #e8eef7 !important;
-      color: #0f172a !important;
-      border-color: #cbd5e1 !important;
+      background: linear-gradient(180deg, #1b2142 0%, #131730 100%) !important;
+      color: #e2e8ff !important;
+      border-bottom: 1px solid #2a3156 !important;
+      border-right: 1px solid #21284a !important;
     }
-    .cal-times { background: #f8fafc !important; border-color: #cbd5e1 !important; }
-    .cal-times .tlabel { color: #475569 !important; }
-    .cal-day { background: #fff !important; border-color: #e2e8f0 !important; }
-    .hline { border-top-color: #e2e8f0 !important; }
+    .cal-dayhead .dcount { color: #94a0c6 !important; }
+    .cal-times .tlabel { color: #8c98c4 !important; font-size: 9px !important; }
+    .cal-day { background: #0d1022 !important; border-right: 1px solid #1e2444 !important; }
+    .hline { border-top-color: #1e2546 !important; }
     .block {
       box-shadow: none !important;
-      border: 1px solid rgba(0, 0, 0, .14) !important;
-      border-left: 3px solid rgba(0, 0, 0, .28) !important;
+      border: 1px solid rgba(255, 255, 255, .18) !important;
+      border-left: 3px solid rgba(255, 255, 255, .62) !important;
       border-radius: 5px !important;
       padding: 2px 4px !important;
       color: #fff !important;
     }
-    .block .bhead { font-size: 9px !important; }
-    .block .bhead .btime { font-size: 8px !important; opacity: 1 !important; }
-    .block .bname { font-size: 8.2px !important; opacity: 1 !important; }
-    .block .broom { font-size: 7.6px !important; opacity: .95 !important; }
+    .block .bhead { font-size: 8.8px !important; }
+    .block .bhead .btime { font-size: 7.8px !important; opacity: 1 !important; }
+    .block .bname { font-size: 8px !important; opacity: 1 !important; }
+    .block .broom { font-size: 7.4px !important; opacity: .95 !important; }
 
     #legend.show {
-      padding: 5px 8px !important;
-      gap: 4px !important;
+      display: flex !important;
+      padding: 6px 8px !important;
+      gap: 4px 6px !important;
       box-shadow: none !important;
-      border-radius: 7px !important;
-      background: #f8fafc !important;
-      border-color: #cbd5e1 !important;
+      border-radius: 9px !important;
+      background: #0f1224 !important;
+      border: 1px solid #2a3156 !important;
       page-break-inside: avoid;
       break-inside: avoid;
     }
-    .leg-item { padding: 2px 6px !important; font-size: 8.3px !important; background: #fff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-    .leg-item .leg-prof { font-size: 7.6px !important; color: #475569 !important; }
+    .leg-item {
+      padding: 2.5px 7px !important;
+      font-size: 8.2px !important;
+      background: #151933 !important;
+      color: #edf0ff !important;
+      border: 1px solid #2a3156 !important;
+    }
+    .leg-item .leg-prof { font-size: 7.5px !important; color: #94a0c6 !important; }
+    #emptyMsg {
+      background: #0f1224 !important;
+      border-color: #2a3156 !important;
+      color: #94a0c6 !important;
+      box-shadow: none !important;
+    }
+    #emptyMsg h2 { color: #edf0ff !important; }
   }
   .print-stats { display: none; }
 
-  /* ---------- Responsive móvil (Android / iPhone) ---------- */
-  @media (max-width: 860px) {
+  /* ---------- Responsive móvil (Android / iPhone — solo pantalla) ---------- */
+  @media screen and (max-width: 860px) {
     :root { --mobile-nav-h: 58px; }
     header { gap: 8px; padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left)); }
     .brand { flex: 1 1 auto; }
@@ -2109,7 +2177,7 @@
     const { startH, endH } = computeRange(sessions);
     const spanH = Math.max(1, endH - startH);
 
-    const printHourH = Math.max(20, Math.min(42, Math.floor(450 / spanH)));
+    const printHourH = Math.max(20, Math.min(44, Math.floor(460 / spanH)));
     const hourH = isPrinting ? printHourH : (density === 'compact' ? 38 : 50);
     const totalH = spanH * hourH;
 
@@ -2621,8 +2689,8 @@
       p.searchList = preferred.concat(others, dups.slice(0, Math.max(0, 40 - unique.length)));
     }
 
-    const MAX_SOLS = 50;
-    const MAX_NODES = 75000;
+    const MAX_SOLS = 250;
+    const MAX_NODES = 120000;
     let nodes = 0;
     const solutions = [];
     const cur = [];
