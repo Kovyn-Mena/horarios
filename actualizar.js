@@ -30,6 +30,7 @@ const CAREERS = [
     jsOut: 'horarios.js',
     globalVar: 'HORARIOS_DATA',
     histDir: 'historial',
+    creditsFile: 'historial/creditos.json',
     predJsOut: 'docentes.js',
     predGlobalVar: 'DOCENTES_PRED',
     inlineInRegistry: false,
@@ -45,6 +46,7 @@ const CAREERS = [
     jsOut: 'carreras/artes/horarios.js',
     globalVar: 'HORARIOS_ARTES',
     histDir: 'carreras/artes/historial',
+    creditsFile: 'carreras/artes/creditos.json',
     inlineInRegistry: true,
   },
   {
@@ -58,6 +60,7 @@ const CAREERS = [
     jsOut: 'carreras/contaduria/horarios.js',
     globalVar: 'HORARIOS_CONTADURIA',
     histDir: 'carreras/contaduria/historial',
+    creditsFile: 'carreras/contaduria/creditos.json',
     inlineInRegistry: true,
   },
   {
@@ -71,6 +74,7 @@ const CAREERS = [
     jsOut: 'carreras/ambiental/horarios.js',
     globalVar: 'HORARIOS_AMBIENTAL',
     histDir: 'carreras/ambiental/historial',
+    creditsFile: 'carreras/ambiental/creditos.json',
     inlineInRegistry: true,
   },
   {
@@ -84,6 +88,7 @@ const CAREERS = [
     jsOut: 'carreras/electronica/horarios.js',
     globalVar: 'HORARIOS_ELECTRONICA',
     histDir: 'carreras/electronica/historial',
+    creditsFile: 'carreras/electronica/creditos.json',
     inlineInRegistry: true,
   },
   {
@@ -97,6 +102,7 @@ const CAREERS = [
     jsOut: 'carreras/derecho/horarios.js',
     globalVar: 'HORARIOS_DERECHO',
     histDir: 'carreras/derecho/historial',
+    creditsFile: 'carreras/derecho/creditos.json',
     inlineInRegistry: true,
   },
 ];
@@ -248,6 +254,15 @@ function main() {
       console.log(`  Predicción (${histFiles.join(' + ')}): ${withPred} estimados | ${assigned} publicados | ${none} sin historial | ${skipped} UPC omitidos`);
     }
 
+    const creditsPath = c.creditsFile ? path.join(ROOT, c.creditsFile) : null;
+    const creditsObj = (creditsPath && fs.existsSync(creditsPath))
+      ? JSON.parse(fs.readFileSync(creditsPath, 'utf8'))
+      : null;
+    if (creditsObj) {
+      const covered = data.courses.filter(x => x.code in creditsObj).length;
+      console.log(`  Créditos (${c.creditsFile}): ${covered}/${data.courses.length} materias cubiertas`);
+    }
+
     const storeKey = `${c.storeKey}`;
     if (c.inlineInRegistry) {
       registryEntries.push(
@@ -258,6 +273,7 @@ function main() {
         `    storeKey: ${JSON.stringify(storeKey)},\n` +
         `    data: ${JSON.stringify(data)},\n` +
         `    pred: ${predObj ? JSON.stringify(predObj) : '{}'},\n` +
+        `    credits: ${creditsObj ? JSON.stringify(creditsObj) : '{}'},\n` +
         `    hasPred: ${Boolean(predObj)},\n` +
         `  }`
       );
@@ -270,6 +286,7 @@ function main() {
         `    storeKey: ${JSON.stringify(storeKey)},\n` +
         `    data: window.${c.globalVar},\n` +
         `    pred: window.${c.predGlobalVar} || {},\n` +
+        `    credits: ${creditsObj ? JSON.stringify(creditsObj) : '{}'},\n` +
         `    hasPred: ${Boolean(predObj)},\n` +
         `  }`
       );
