@@ -9,7 +9,7 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
 - **Multicarrera** con selector en el encabezado y guardado independiente en `localStorage`:
   - **Ingeniería de Sistemas** — 53 materias, 512 grupos, 770 sesiones (con estimación de docente probable basada en `2026-1` y `2026-2`).
   - **Licenciatura en Artes** — 16 materias, 138 grupos, 152 sesiones (con estimación de docente probable en los 28 grupos propios basada en `2026-1` y `2026-2`, 0 `C.C.` faltantes).
-  - **Contaduría Pública** — 56 materias, 427 grupos, 578 sesiones (incluye `SS-INF1` y `SS-INF2`).
+  - **Contaduría Pública** — 56 materias, 427 grupos, 578 sesiones (incluye `SS-INF1` y `SS-INF2`, con estimación de docente probable en 303 grupos basada en `2026-1` y `2026-2`).
 - **Búsqueda y filtros en el panel lateral (armado manual)**:
   - Busca por **código, nombre de materia o profesor / `C.C.`** (si escribes un profesor, filtra directo sus grupos).
   - Marca materias con **★** para crear tu lista **`★ Ver`** y ver solo las materias que quieres comparar manualmente (guardada por carrera en `localStorage`).
@@ -70,9 +70,9 @@ node actualizar.js
 
 Luego solo haces `git add . && git commit -m "Actualizar oferta 2027-1" && git push` y GitHub Pages se actualiza automáticamente.
 
-## Docente probable (Ingeniería de Sistemas)
+## Docente probable (las 3 carreras)
 
-Mientras Academusoft no publique los docentes definitivos de `2027-1`, los grupos de Sistemas muestran una estimación calculada con `historial/2026-1.json` y `historial/2026-2.json`:
+Mientras Academusoft no publique los docentes definitivos de `2027-1`, los grupos propios de **Ingeniería de Sistemas**, **Licenciatura en Artes** y **Contaduría Pública** muestran una estimación calculada con sus historiales de `2026-1` y `2026-2`:
 
 - Todos los semestres en `historial/` pesan por igual.
 - Señal principal: **mismo grupo + mismo horario** en la misma materia. Si solo coincide el horario o el nombre del grupo, pesa menos. Si cambió el docente entre semestres, muestra hasta dos candidatos.
