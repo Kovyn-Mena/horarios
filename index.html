@@ -364,6 +364,18 @@
     border-radius: 5px;
     margin-bottom: 2px;
   }
+  .cr-pill {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #a5f3fc;
+    background: rgba(6, 182, 212, .16);
+    border: 1px solid rgba(34, 211, 238, .28);
+    padding: 1px 5px;
+    border-radius: 5px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
   .course-head .cname {
     font-size: 12.5px;
     font-weight: 700;
@@ -1677,6 +1689,7 @@
   let currentCareer = CAREERS.find(c => c.id === localStorage.getItem(ACTIVE_CAREER_KEY)) || CAREERS[0];
   let DATA = currentCareer.data;
   let PRED = currentCareer.pred || {};
+  let CREDITS = currentCareer.credits || {};
   let STORE_KEY = currentCareer.storeKey;
 
   let selection = {};
@@ -1739,9 +1752,29 @@
   function watchKey() { return STORE_KEY + ':watch'; }
   function persistWatch() { localStorage.setItem(watchKey(), JSON.stringify([...watchlist])); }
 
+  const courseCredits = code => {
+    const v = CREDITS && CREDITS[code];
+    return Number.isFinite(v) && v > 0 ? v : null;
+  };
+  const sumCredits = codes => {
+    let total = 0, known = 0, missing = 0;
+    for (const code of codes) {
+      const v = courseCredits(code);
+      if (v !== null) { total += v; known++; }
+      else missing++;
+    }
+    return { total, known, missing };
+  };
+  const fmtCreditsLabel = codes => {
+    const { total, known, missing } = sumCredits(codes);
+    if (!known) return '';
+    return missing ? `${total}+` : String(total);
+  };
+
   function loadCareerState() {
     DATA = currentCareer.data;
     PRED = currentCareer.pred || {};
+    CREDITS = currentCareer.credits || {};
     STORE_KEY = currentCareer.storeKey;
     selection = {};
     try { selection = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) {}
@@ -2084,7 +2117,7 @@
         <button type="button" class="pin-btn${isWatched ? ' pinned' : ''}" title="${isWatched ? 'Quitar de ★ Ver' : 'Marcar en ★ Ver para armar manualmente'}" aria-label="Marcar materia">${isWatched ? '★' : '☆'}</button>
         ${col ? `<span class="dot" style="background:${col}"></span>` : ''}
         <div class="course-meta">
-          <div class="code">${esc(c.code)}</div>
+          <div class="code">${esc(c.code)}</div>${courseCredits(c.code) !== null ? `<span class="cr-pill" title="${courseCredits(c.code)} créditos académicos">${courseCredits(c.code)} cr.</span>` : ''}
           <div class="cname" title="${esc(c.name)}">${esc(c.name)}</div>
         </div>
         <span class="badge ${selGroup ? 'sel' : ''}" ${col ? `style="--sel-color:${col}"` : ''}>
@@ -2372,10 +2405,14 @@
 
   function renderStats() {
     const sessions = selectedSessions();
-    const nCourses = Object.keys(selection).length;
+    const selCodes = Object.keys(selection);
+    const nCourses = selCodes.length;
     const hours = sessions.reduce((a, s) => a + (s.endMin - s.startMin), 0) / 60;
+    const credLabel = fmtCreditsLabel(selCodes);
     const html = nCourses
-      ? `<span class="stat-pill"><b>${nCourses}</b> mat.</span><span class="stat-pill"><b>${hours % 1 ? hours.toFixed(1) : hours}</b> h/sem</span>`
+      ? `<span class="stat-pill"><b>${nCourses}</b> mat.</span>` +
+        (credLabel ? `<span class="stat-pill"><b>${credLabel}</b> créd.</span>` : '') +
+        `<span class="stat-pill"><b>${hours % 1 ? hours.toFixed(1) : hours}</b> h/sem</span>`
       : '';
     document.getElementById('stats').innerHTML = html;
     document.getElementById('statsPrint').innerHTML = html;
@@ -2432,9 +2469,10 @@
     const list = DATA.courses.filter(c => !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q));
     autoCourseList.innerHTML = list.map(c => {
       const checked = autoState.courses.has(c.code);
+      const cr = courseCredits(c.code);
       return `<label class="af-check">
         <input type="checkbox" data-code="${esc(c.code)}"${checked ? ' checked' : ''}>
-        <span><b>${esc(c.code)}</b> · ${esc(c.name)} <span class="af-cnt">(${c.groups.length} gr.)</span></span>
+        <span><b>${esc(c.code)}</b> · ${esc(c.name)} <span class="af-cnt">(${cr !== null ? `${cr} cr. · ` : ''}${c.groups.length} gr.)</span></span>
       </label>`;
     }).join('') || `<div class="af-note" style="padding:8px">Sin resultados.</div>`;
 
@@ -2455,11 +2493,12 @@
 
   function updateAutoCourseCount() {
     const n = autoState.courses.size;
+    const credLabel = n ? fmtCreditsLabel([...autoState.courses]) : '';
     const nPref = Object.entries(autoState.prefProfs).filter(([code, prof]) => prof && autoState.courses.has(code)).length;
     document.getElementById('autoCourseCount').textContent = `(${n})`;
     document.getElementById('autoPrefCount').textContent = `(${nPref})`;
     autoSummaryEl.textContent = n
-      ? `${n} materia(s)${nPref ? ` · ${nPref} prof. deseado(s)` : ''} · ${autoState.exclProfs.size} prof. excluido(s).`
+      ? `${n} materia(s)${credLabel ? ` · ${credLabel} créd.` : ''}${nPref ? ` · ${nPref} prof. deseado(s)` : ''} · ${autoState.exclProfs.size} prof. excluido(s).`
       : 'Elige al menos una materia para empezar.';
   }
 
@@ -2869,6 +2908,7 @@
       }).join('');
 
       const hrs = r.totalMins / 60;
+      const resCred = fmtCreditsLabel(r.chosen.map(item => item.code));
       const prefBadge = r.totalPrefCourses
         ? `<span class="res-badge ${r.prefMatches === r.totalPrefCourses ? 'ok' : 'star'}">★ ${r.prefMatches}/${r.totalPrefCourses} prof. pref.</span>`
         : '';
@@ -2876,6 +2916,7 @@
         <div class="res-top">
           <span class="res-rank">#${i + 1}</span>
           ${prefBadge}
+          ${resCred ? `<span class="res-badge">${resCred} créd.</span>` : ''}
           <span class="res-badge">${r.days} día${r.days === 1 ? '' : 's'}</span>
           <span class="res-badge">${hrs % 1 ? hrs.toFixed(1) : hrs} h/sem</span>
           <span class="res-badge${r.gaps === 0 ? ' ok' : ''}">${r.gaps === 0 ? 'Sin huecos' : fmtDur(r.gaps) + ' huecos'}</span>

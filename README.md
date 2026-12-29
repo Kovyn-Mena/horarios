@@ -66,6 +66,10 @@ node actualizar.js derecho "ruta/nuevo-derecho.txt"
 
 # O regenerar todas las carreras ya guardadas:
 node actualizar.js
+
+# Cargar créditos desde el TXT/HTML de "Consultar Pensum" de Academusoft:
+node parse_pensum.js "pensum ing de sistemas" sistemas
+node actualizar.js
 ```
 
 `actualizar.js` se encarga de:
