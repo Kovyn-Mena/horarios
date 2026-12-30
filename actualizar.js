@@ -10,6 +10,7 @@
 //   node actualizar.js electronica "../electronica.txt"     -> actualiza Ing. Electrónica
 //   node actualizar.js derecho "../derecho.txt"             -> actualiza Derecho
 //   node actualizar.js agroindustrial "../agro.txt"         -> actualiza Ing. Agroindustrial
+//   node actualizar.js comercio "../comercio.txt"           -> actualiza Comercio Internacional
 //   (añade --force si de verdad necesitas cargar un archivo idéntico al de otra carrera)
 const fs = require('fs');
 const path = require('path');
@@ -118,6 +119,20 @@ const CAREERS = [
     globalVar: 'HORARIOS_AGROINDUSTRIAL',
     histDir: 'carreras/agroindustrial/historial',
     creditsFile: 'carreras/agroindustrial/creditos.json',
+    inlineInRegistry: true,
+  },
+  {
+    id: 'comercio',
+    label: 'Comercio Internacional',
+    shortLabel: 'Comercio',
+    program: 'COMERCIO INTERNACIONAL',
+    storeKey: 'horario-upc-comercio-2027-1-temporal',
+    input: 'carreras/comercio/MATERIAS.txt',
+    jsonOut: 'carreras/comercio/horarios.json',
+    jsOut: 'carreras/comercio/horarios.js',
+    globalVar: 'HORARIOS_COMERCIO',
+    histDir: 'carreras/comercio/historial',
+    creditsFile: 'carreras/comercio/creditos.json',
     inlineInRegistry: true,
   },
 ];

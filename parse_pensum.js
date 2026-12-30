@@ -18,6 +18,7 @@ const CAREER_PATHS = {
   electronica: { out: 'carreras/electronica/creditos.json', horarios: 'carreras/electronica/horarios.json', label: 'Ingeniería Electrónica' },
   derecho: { out: 'carreras/derecho/creditos.json', horarios: 'carreras/derecho/horarios.json', label: 'Derecho' },
   agroindustrial: { out: 'carreras/agroindustrial/creditos.json', horarios: 'carreras/agroindustrial/horarios.json', label: 'Ingeniería Agroindustrial' },
+  comercio: { out: 'carreras/comercio/creditos.json', horarios: 'carreras/comercio/horarios.json', label: 'Comercio Internacional' },
 };
 
 function parsePensumHtml(html) {
