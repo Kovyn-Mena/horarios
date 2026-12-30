@@ -329,6 +329,27 @@ function main() {
     `window.CARRERAS = [\n${registryEntries.join(',\n')}\n];\n`;
   fs.writeFileSync(path.join(ROOT, 'carreras.js'), outJs, 'utf8');
   console.log(`\ncarreras.js actualizado con ${registryEntries.length} carrera(s).`);
+
+  // Estampa un hash de versión (?v=...) en los <script src="..."> de index.html
+  // para invalidar automáticamente la caché del navegador tras cada push.
+  const indexPath = path.join(ROOT, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    const hash = crypto.createHash('sha256');
+    for (const f of ['horarios.js', 'docentes.js', 'carreras.js']) {
+      const fp = path.join(ROOT, f);
+      if (fs.existsSync(fp)) hash.update(fs.readFileSync(fp));
+    }
+    const ver = hash.digest('hex').slice(0, 10);
+    let html = fs.readFileSync(indexPath, 'utf8');
+    const updated = html.replace(
+      /<script src="(horarios|docentes|carreras)\.js(?:\?v=[^"]*)?"><\/script>/g,
+      `<script src="$1.js?v=${ver}"></script>`
+    );
+    if (updated !== html) {
+      fs.writeFileSync(indexPath, updated, 'utf8');
+      console.log(`index.html actualizado con ?v=${ver} (cache-busting automático).`);
+    }
+  }
 }
 
 main();
