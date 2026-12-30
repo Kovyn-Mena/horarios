@@ -32,8 +32,11 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
   - Alterna entre vista **Compacto** y **Normal**.
   - Detecta y resalta choques en vivo.
   - Vista **móvil** con barra inferior (`Materias` / `Horario` / `Auto-armar`), soporte de `safe-area` para iPhone/Android y columna de horas fija al deslizar.
-- **Exportar a PDF / Imprimir**:
-  - Diseño horizontal (`landscape`) con **fondo modo noche (dark aesthetic)** de borde a borde, colores sólidos (`print-color-adjust: exact`), escala automática para caber en **una sola página** y leyenda compacta con código, grupo, nombre y docente.
+- **Tema oscuro / claro personalizable**:
+  - Botón en el encabezado para alternar entre **modo oscuro** (*Tinta & Cobalto*) y **modo claro** (*Papel & Tinta*), guardado automáticamente en `localStorage`.
+  - Aplica de inmediato a toda la interfaz (escritorio y móvil) y también al PDF exportado.
+- **Exportar a PDF / Imprimir (vectorial puro)**:
+  - Diseño horizontal (`landscape`) que hereda el **tema activo (oscuro o claro)** de borde a borde, colores sólidos 100 % vectoriales (sin pixelación al hacer zoom), escala automática para caber en **una sola página** y leyenda compacta con código, grupo, nombre y docente.
 
 ## Activar GitHub Pages
 
