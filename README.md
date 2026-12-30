@@ -35,8 +35,9 @@ Funciona tanto en **GitHub Pages** (escritorio, **Android** e **iPhone / Safari*
 - **Tema oscuro / claro personalizable**:
   - Botón en el encabezado para alternar entre **modo oscuro** (*Tinta & Cobalto*) y **modo claro** (*Papel & Tinta*), guardado automáticamente en `localStorage`.
   - Aplica de inmediato a toda la interfaz (escritorio y móvil) y también al PDF exportado.
-- **Exportar a PDF / Imprimir (vectorial puro)**:
-  - Diseño horizontal (`landscape`) que hereda el **tema activo (oscuro o claro)** de borde a borde, colores sólidos 100 % vectoriales (sin pixelación al hacer zoom), escala automática para caber en **una sola página** y leyenda compacta con código, grupo, nombre y docente.
+- **Exportar e importar PDF (vectorial puro, 100 % local)**:
+  - **Exportar**: diseño horizontal (`landscape`) que hereda el **tema activo (oscuro o claro)** de borde a borde, colores sólidos 100 % vectoriales (sin pixelación al hacer zoom), escala automática para caber en **una sola página**, leyenda compacta y código de referencia incrustado (`REF-UPC1`).
+  - **Importar PDF guardado**: botón **Importar** (o arrastrar y soltar el `.pdf` sobre la ventana) para restaurar automáticamente carrera, materias y grupos desde un PDF exportado por esta app — incluye compatibilidad con PDFs anteriores, detección de grupos eliminados en la oferta actual y botón **Deshacer**.
 
 ## Activar GitHub Pages
 

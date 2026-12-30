@@ -819,7 +819,70 @@
     place-items: center;
   }
   #emptyMsg h2 { font-size: 16px; color: var(--text); margin-bottom: 6px; }
-  #emptyMsg .empty-cta { margin-top: 14px; }
+  #emptyMsg .empty-cta { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .print-meta { display: none; }
+
+  /* ---------- Toast de importación PDF y zona drag & drop ---------- */
+  #importToast {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translate(-50%, 16px);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(560px, calc(100vw - 24px));
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    color: var(--text);
+    font-size: 12.5px;
+    line-height: 1.35;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease;
+  }
+  #importToast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #importToast.ok { border-color: var(--accent-border); }
+  #importToast.warn { border-color: var(--amber-border); }
+  #importToast.err { border-color: var(--danger-border); }
+  #importToast .toast-msg { flex: 1; min-width: 0; }
+  #importToast .toast-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  #importToast .toast-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  #pdfDropOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: var(--modal-backdrop);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  #pdfDropOverlay.show { display: flex; }
+  #pdfDropOverlay .drop-card {
+    background: var(--panel);
+    border: 2px dashed var(--accent);
+    border-radius: 14px;
+    padding: 28px 34px;
+    text-align: center;
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+    max-width: 380px;
+  }
+  #pdfDropOverlay .drop-card h3 { font-size: 15px; margin-bottom: 6px; }
+  #pdfDropOverlay .drop-card p { font-size: 12.5px; color: var(--muted); }
+
+  @media screen and (max-width: 1220px) {
+    #btnImportPdf .btn-lbl { display: none; }
+    #btnImportPdf { width: 30px; height: 30px; padding: 0; }
+  }
 
   /* ---------- Modal Auto-armado ---------- */
   #autoModal {
@@ -1244,6 +1307,16 @@
       border: 1px solid var(--p-border) !important;
     }
     .leg-item .leg-prof { font-size: 7.8px !important; color: var(--p-muted) !important; }
+    #printMeta.show {
+      display: block !important;
+      font-family: var(--mono) !important;
+      font-size: 6px !important;
+      line-height: 1.3 !important;
+      color: var(--p-muted) !important;
+      padding: 0 2px !important;
+      word-break: break-all !important;
+      opacity: 1 !important;
+    }
     #emptyMsg { background: var(--p-panel) !important; border-color: var(--p-border) !important; color: var(--p-muted) !important; }
     #emptyMsg .empty-icon { background: var(--p-pill-bg) !important; border-color: var(--p-pill-border) !important; color: var(--p-pill-text) !important; }
     #emptyMsg h2 { color: var(--p-text) !important; }
@@ -1281,7 +1354,8 @@
     header .controls { order: 2; flex: 0 0 auto; gap: 5px; flex-wrap: nowrap; }
     header .controls .auto-btn,
     header .controls .seg,
-    header .controls .danger-btn { display: none; }
+    header .controls .danger-btn,
+    header .controls #btnImportPdf { display: none; }
     header .controls button { min-height: 32px; font-size: 11.5px; padding: 4px 10px; border-radius: 7px; }
     header .controls button.icon-btn { width: 32px; height: 32px; flex: 0 0 32px; padding: 0; }
 
@@ -1378,6 +1452,7 @@
     .auto-results { overflow: visible; }
     .auto-footer { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
     .res-list { grid-template-columns: 1fr; }
+    #importToast { bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom) + 10px); }
   }
 
   /* ---------- Filtros y pin en búsqueda general ---------- */
@@ -1551,6 +1626,14 @@
         <polyline points="21 3 21 9 15 9"></polyline>
       </svg>
     </button>
+    <button id="btnImportPdf" type="button" title="Importar un PDF guardado de Mi Horario para restaurar las materias">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <span class="btn-lbl">Importar</span>
+    </button>
     <button class="primary" id="btnPrint" type="button">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -1627,6 +1710,13 @@
           <button id="btnCompactMob" type="button" class="active">Comp.</button>
           <button id="btnNormalMob" type="button">Norm.</button>
         </div>
+        <button id="btnImportMob" type="button" title="Importar horario desde un PDF guardado" aria-label="Importar PDF">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </button>
         <button class="danger-btn" id="btnClearMob" type="button">Limpiar</button>
       </div>
     </div>
@@ -1641,15 +1731,24 @@
         </svg>
       </div>
       <h2>Arma tu horario semanal</h2>
-      Selecciona materias en la lista o usa el generador automático para encontrar combinaciones sin choques según tus días, horas y profesores.
+      Selecciona materias en la lista, usa el generador automático o importa un PDF que hayas guardado antes.
       <div class="empty-cta no-print">
         <button class="auto-btn no-print" id="btnAutoEmpty" type="button">Probar auto-armado</button>
+        <button class="no-print" id="btnImportEmpty" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Importar PDF
+        </button>
       </div>
     </div>
     <div class="cal-card" id="calCard" style="display:none">
       <div id="calendar"></div>
     </div>
     <div id="legend"></div>
+    <div id="printMeta" class="print-meta"></div>
   </div>
 </main>
 
@@ -1800,6 +1899,15 @@
       <div class="af-summary" id="autoSummary">Elige al menos una materia para empezar.</div>
       <button id="btnAutoRun" type="button" class="auto-btn">Generar combinaciones</button>
     </div>
+  </div>
+</div>
+
+<input id="pdfFileInput" type="file" accept="application/pdf,.pdf" style="display:none">
+<div id="importToast" class="no-print" role="status" aria-live="polite"></div>
+<div id="pdfDropOverlay" class="no-print" aria-hidden="true">
+  <div class="drop-card">
+    <h3>Suelta tu PDF aquí</h3>
+    <p>Se leerán tus materias y grupos guardados desde un PDF de Mi Horario UPC.</p>
   </div>
 </div>
 
@@ -2547,6 +2655,22 @@
         `</span></div>`;
     }).join('');
     legendEl.classList.toggle('show', codes.length > 0);
+
+    const printMetaEl = document.getElementById('printMeta');
+    if (printMetaEl) {
+      if (codes.length > 0) {
+        const encRef = s => String(s || '')
+          .replace(/%/g, '%25').replace(/~/g, '%7E')
+          .replace(/\|/g, '%7C').replace(/;/g, '%3B')
+          .replace(/=/g, '%3D').replace(/ /g, '~');
+        const pairs = codes.map(code => `${encRef(code)}=${encRef(selection[code])}`).join(';');
+        printMetaEl.textContent = `REF-UPC1|${encRef(currentCareer.id)}|${pairs}|END-UPC1`;
+        printMetaEl.classList.add('show');
+      } else {
+        printMetaEl.textContent = '';
+        printMetaEl.classList.remove('show');
+      }
+    }
   }
 
   function renderStats() {
@@ -3248,6 +3372,678 @@
     }
   };
   document.getElementById('btnClearMob').onclick = document.getElementById('btnClear').onclick;
+
+  // ---------- Importar horario desde un PDF guardado (100% local, sin dependencias) ----------
+  const pdfFileInput = document.getElementById('pdfFileInput');
+  const importToast = document.getElementById('importToast');
+  const pdfDropOverlay = document.getElementById('pdfDropOverlay');
+  let toastTimer = null;
+
+  function showImportToast(kind, title, sub, undoAction) {
+    if (toastTimer) clearTimeout(toastTimer);
+    importToast.className = `no-print show ${kind || 'ok'}`;
+    importToast.innerHTML =
+      `<div class="toast-msg"><b>${esc(title)}</b>${sub ? `<span class="toast-sub">${esc(sub)}</span>` : ''}</div>` +
+      `<div class="toast-actions">` +
+      (undoAction ? `<button type="button" class="sm" id="toastUndoBtn">Deshacer</button>` : '') +
+      `<button type="button" class="sm" id="toastCloseBtn" aria-label="Cerrar">✕</button>` +
+      `</div>`;
+    const close = () => { importToast.classList.remove('show'); if (toastTimer) clearTimeout(toastTimer); };
+    document.getElementById('toastCloseBtn').onclick = close;
+    if (undoAction) {
+      document.getElementById('toastUndoBtn').onclick = () => { undoAction(); close(); };
+    }
+    toastTimer = setTimeout(close, undoAction ? 11000 : 7000);
+  }
+
+  function bytesToLatin1(bytes) {
+    let out = '';
+    const chunk = 32768;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return out;
+  }
+
+  async function inflatePdfBytes(bytes) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('Tu navegador no soporta descompresión PDF (DecompressionStream).');
+    }
+    for (const fmt of ['deflate', 'deflate-raw']) {
+      try {
+        const ds = new DecompressionStream(fmt);
+        const ab = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+        return new Uint8Array(ab);
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function decodeUtf16Hex(hex) {
+    if (!hex) return '';
+    const clean = hex.replace(/\s+/g, '');
+    if (clean.length === 2) return String.fromCharCode(parseInt(clean, 16));
+    let out = '';
+    for (let i = 0; i + 3 < clean.length; i += 4) {
+      out += String.fromCharCode(parseInt(clean.slice(i, i + 4), 16));
+    }
+    return out;
+  }
+
+  function parseToUnicodeCMap(str) {
+    const map = new Map();
+    let maxCodeLen = 2;
+    const add = (hexCode, unicodeStr) => {
+      const k = hexCode.toUpperCase();
+      if (k.length > maxCodeLen) maxCodeLen = k.length;
+      map.set(k, unicodeStr);
+    };
+
+    const bfcharRe = /beginbfchar([\s\S]*?)endbfchar/g;
+    let m;
+    while ((m = bfcharRe.exec(str)) !== null) {
+      const pairRe = /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g;
+      let pm;
+      while ((pm = pairRe.exec(m[1])) !== null) {
+        add(pm[1], decodeUtf16Hex(pm[2]));
+      }
+    }
+
+    const bfrangeRe = /beginbfrange([\s\S]*?)endbfrange/g;
+    while ((m = bfrangeRe.exec(str)) !== null) {
+      const block = m[1];
+      const arrRe = /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*\[([\s\S]*?)\]/g;
+      let rm;
+      while ((rm = arrRe.exec(block)) !== null) {
+        const start = parseInt(rm[1], 16);
+        const end = parseInt(rm[2], 16);
+        const hexLen = rm[1].length;
+        const vals = [...rm[3].matchAll(/<([0-9a-fA-F]+)>/g)].map(x => x[1]);
+        for (let c = start, idx = 0; c <= end && idx < vals.length; c++, idx++) {
+          add(c.toString(16).padStart(hexLen, '0'), decodeUtf16Hex(vals[idx]));
+        }
+      }
+      const simpleRe = /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g;
+      while ((rm = simpleRe.exec(block)) !== null) {
+        const start = parseInt(rm[1], 16);
+        const end = parseInt(rm[2], 16);
+        const hexLen = rm[1].length;
+        const dstHex = rm[3];
+        if (end - start > 4096) continue;
+        const base = parseInt(dstHex.slice(-4), 16);
+        const prefix = dstHex.length > 4 ? decodeUtf16Hex(dstHex.slice(0, -4)) : '';
+        for (let c = start, off = 0; c <= end; c++, off++) {
+          add(c.toString(16).padStart(hexLen, '0'), prefix + String.fromCharCode(base + off));
+        }
+      }
+    }
+    return map.size ? { map, maxCodeLen } : null;
+  }
+
+  function decodePdfHexWithCMap(hexRaw, cmap) {
+    const hex = hexRaw.replace(/\s+/g, '').toUpperCase();
+    if (!hex) return '';
+    let out = '';
+    if (cmap) {
+      const step = cmap.maxCodeLen >= 4 && hex.length % 4 === 0 ? 4 : 2;
+      for (let i = 0; i < hex.length; ) {
+        if (step === 4 && i + 4 <= hex.length && cmap.map.has(hex.slice(i, i + 4))) {
+          out += cmap.map.get(hex.slice(i, i + 4));
+          i += 4;
+        } else if (i + 2 <= hex.length && cmap.map.has(hex.slice(i, i + 2))) {
+          out += cmap.map.get(hex.slice(i, i + 2));
+          i += 2;
+        } else if (i + step <= hex.length) {
+          const code = parseInt(hex.slice(i, i + step), 16);
+          if (code >= 32 && code < 65535) out += String.fromCharCode(code);
+          i += step;
+        } else {
+          break;
+        }
+      }
+      return out;
+    }
+    for (let i = 0; i + 1 < hex.length; i += 2) {
+      const b = parseInt(hex.slice(i, i + 2), 16);
+      if (b >= 32 && b < 256) out += String.fromCharCode(b);
+    }
+    return out;
+  }
+
+  function decodePdfLiteral(raw, cmap) {
+    const bytes = [];
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      if (ch === '\\' && i + 1 < raw.length) {
+        const nxt = raw[++i];
+        if (nxt === 'n') bytes.push(10);
+        else if (nxt === 'r') bytes.push(13);
+        else if (nxt === 't') bytes.push(9);
+        else if (nxt === 'b') bytes.push(8);
+        else if (nxt === 'f') bytes.push(12);
+        else if (nxt === '\r') { if (raw[i + 1] === '\n') i++; }
+        else if (nxt === '\n') { /* line continuation */ }
+        else if (nxt >= '0' && nxt <= '7') {
+          let oct = nxt;
+          if (raw[i + 1] >= '0' && raw[i + 1] <= '7') oct += raw[++i];
+          if (raw[i + 1] >= '0' && raw[i + 1] <= '7') oct += raw[++i];
+          bytes.push(parseInt(oct, 8) & 0xff);
+        } else {
+          bytes.push(nxt.charCodeAt(0) & 0xff);
+        }
+      } else {
+        bytes.push(ch.charCodeAt(0) & 0xff);
+      }
+    }
+    if (cmap) {
+      const hex = bytes.map(b => b.toString(16).padStart(2, '0')).join('');
+      return decodePdfHexWithCMap(hex, cmap);
+    }
+    return String.fromCharCode.apply(null, bytes);
+  }
+
+  function extractTextFromContentStream(content, fontMap) {
+    const parts = [];
+    let i = 0;
+    const n = content.length;
+    let inText = false;
+    let curFont = null;
+    let lastY = null;
+    const stack = [];
+
+    const readLiteral = () => {
+      i++; // skip '('
+      let depth = 1, s = '';
+      while (i < n && depth > 0) {
+        const c = content[i++];
+        if (c === '\\' && i < n) { s += c + content[i++]; continue; }
+        if (c === '(') depth++;
+        else if (c === ')') { depth--; if (depth === 0) break; }
+        s += c;
+      }
+      return { type: 'lit', val: s };
+    };
+
+    const readHex = () => {
+      i++; // skip '<'
+      let s = '';
+      while (i < n && content[i] !== '>') s += content[i++];
+      if (i < n) i++;
+      return { type: 'hex', val: s };
+    };
+
+    const readArray = () => {
+      i++; // skip '['
+      const arr = [];
+      while (i < n) {
+        while (i < n && /\s/.test(content[i])) i++;
+        if (i >= n || content[i] === ']') { i++; break; }
+        if (content[i] === '(') arr.push(readLiteral());
+        else if (content[i] === '<' && content[i + 1] !== '<') arr.push(readHex());
+        else {
+          let w = '';
+          while (i < n && !/[\s\[\]\(\)<>\/]/.test(content[i])) w += content[i++];
+          if (w) arr.push({ type: 'num', val: parseFloat(w) });
+          else i++;
+        }
+      }
+      return { type: 'arr', val: arr };
+    };
+
+    const decodeTok = tok => {
+      const cmap = curFont ? fontMap.get(curFont) : null;
+      if (tok.type === 'hex') return decodePdfHexWithCMap(tok.val, cmap);
+      if (tok.type === 'lit') return decodePdfLiteral(tok.val, cmap);
+      return '';
+    };
+
+    while (i < n) {
+      const ch = content[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '%') { while (i < n && content[i] !== '\n' && content[i] !== '\r') i++; continue; }
+      if (ch === '(') { stack.push(readLiteral()); continue; }
+      if (ch === '<') {
+        if (content[i + 1] === '<') { i += 2; continue; }
+        stack.push(readHex()); continue;
+      }
+      if (ch === '>') { if (content[i + 1] === '>') i += 2; else i++; continue; }
+      if (ch === '[') { stack.push(readArray()); continue; }
+      if (ch === '/') {
+        i++;
+        let name = '';
+        while (i < n && !/[\s\[\]\(\)<>\/%]/.test(content[i])) name += content[i++];
+        stack.push({ type: 'name', val: name });
+        continue;
+      }
+
+      let word = '';
+      while (i < n && !/[\s\[\]\(\)<>\/%]/.test(content[i])) word += content[i++];
+      if (!word) { i++; continue; }
+
+      if (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(word)) {
+        stack.push({ type: 'num', val: parseFloat(word) });
+        continue;
+      }
+
+      if (word === 'BT') { inText = true; lastY = null; parts.push('\n'); }
+      else if (word === 'ET') { inText = false; parts.push('\n'); }
+      else if (inText) {
+        if (word === 'Tf' && stack.length >= 2) {
+          const fname = stack[stack.length - 2];
+          if (fname && fname.type === 'name') curFont = fname.val;
+        } else if ((word === 'Td' || word === 'TD') && stack.length >= 2) {
+          const ty = stack[stack.length - 1].val || 0;
+          const tx = stack[stack.length - 2].val || 0;
+          if (Math.abs(ty) > 2) parts.push('\n');
+          else if (tx > 14) parts.push(' ');
+        } else if (word === 'Tm' && stack.length >= 6) {
+          const ny = stack[stack.length - 1].val;
+          if (lastY !== null && Math.abs(ny - lastY) > 2.5) parts.push('\n');
+          else if (lastY !== null) parts.push(' ');
+          lastY = ny;
+        } else if (word === 'T*') {
+          parts.push('\n');
+        } else if (word === 'Tj' && stack.length >= 1) {
+          parts.push(decodeTok(stack[stack.length - 1]));
+        } else if ((word === "'" || word === '"') && stack.length >= 1) {
+          parts.push('\n' + decodeTok(stack[stack.length - 1]));
+        } else if (word === 'TJ' && stack.length >= 1) {
+          const arr = stack[stack.length - 1];
+          if (arr && arr.type === 'arr') {
+            for (const item of arr.val) {
+              if (item.type === 'num') {
+                if (item.val < -180) parts.push(' ');
+              } else {
+                parts.push(decodeTok(item));
+              }
+            }
+          }
+        }
+      }
+      stack.length = 0;
+    }
+    return parts.join('');
+  }
+
+  async function extractPdfText(arrayBuffer) {
+    const bytes = new Uint8Array(arrayBuffer);
+    const raw = bytesToLatin1(bytes);
+    if (!raw.slice(0, 1024).includes('%PDF-')) {
+      throw new Error('El archivo no tiene formato PDF válido.');
+    }
+
+    const objects = new Map();
+    const objRe = /(\d+)\s+(\d+)\s+obj\b/g;
+    let m;
+    while ((m = objRe.exec(raw)) !== null) {
+      const objNum = parseInt(m[1], 10);
+      const bodyStart = m.index + m[0].length;
+      const endIdx = raw.indexOf('endobj', bodyStart);
+      if (endIdx === -1) break;
+      const bodyStr = raw.slice(bodyStart, endIdx);
+      const sKw = bodyStr.indexOf('stream');
+      let dictStr = bodyStr;
+      let streamBytes = null;
+      if (sKw !== -1) {
+        const after = bodyStr.slice(sKw + 6, sKw + 8);
+        if (after.startsWith('\r\n') || after.startsWith('\n')) {
+          const sStart = bodyStart + sKw + 6 + (after.startsWith('\r\n') ? 2 : 1);
+          const esIdx = bodyStr.lastIndexOf('endstream');
+          if (esIdx > sKw) {
+            let sEnd = bodyStart + esIdx;
+            if (bytes[sEnd - 1] === 10) sEnd--;
+            if (bytes[sEnd - 1] === 13) sEnd--;
+            dictStr = bodyStr.slice(0, sKw);
+            streamBytes = bytes.subarray(sStart, Math.max(sStart, sEnd));
+          }
+        }
+      }
+      objects.set(objNum, { dict: dictStr, streamBytes, decoded: null });
+      objRe.lastIndex = endIdx + 6;
+    }
+
+    const getStreamText = async objNum => {
+      const obj = objects.get(objNum);
+      if (!obj || !obj.streamBytes) return null;
+      if (obj.decoded !== null) return obj.decoded;
+      let data = obj.streamBytes;
+      if (/\/FlateDecode\b/.test(obj.dict)) {
+        const inf = await inflatePdfBytes(data);
+        if (!inf) return null;
+        data = inf;
+      }
+      obj.decoded = bytesToLatin1(data);
+      return obj.decoded;
+    };
+
+    // Expande /Type /ObjStm (PDF 1.5+ comprimidos) si existen
+    for (const [objNum, obj] of [...objects.entries()]) {
+      if (!/\/Type\s*\/ObjStm\b/.test(obj.dict)) continue;
+      const firstM = obj.dict.match(/\/First\s+(\d+)/);
+      const nM = obj.dict.match(/\/N\s+(\d+)/);
+      if (!firstM || !nM) continue;
+      const txt = await getStreamText(objNum);
+      if (!txt) continue;
+      const first = parseInt(firstM[1], 10);
+      const count = parseInt(nM[1], 10);
+      const nums = txt.slice(0, first).trim().split(/\s+/).map(Number);
+      for (let k = 0; k < count && 2 * k + 1 < nums.length; k++) {
+        const subId = nums[2 * k];
+        const start = first + nums[2 * k + 1];
+        const end = (k + 1 < count && 2 * (k + 1) + 1 < nums.length) ? first + nums[2 * (k + 1) + 1] : txt.length;
+        if (!objects.has(subId)) {
+          objects.set(subId, { dict: txt.slice(start, end), streamBytes: null, decoded: null });
+        }
+      }
+    }
+
+    // Construye mapas ToUnicode por objeto de fuente
+    const cmapsByObj = new Map();
+    for (const [objNum, obj] of objects.entries()) {
+      const tu = obj.dict.match(/\/ToUnicode\s+(\d+)\s+\d+\s+R/);
+      if (tu) {
+        const cmapTxt = await getStreamText(parseInt(tu[1], 10));
+        if (cmapTxt) {
+          const parsed = parseToUnicodeCMap(cmapTxt);
+          if (parsed) cmapsByObj.set(objNum, parsed);
+        }
+      }
+    }
+
+    // Mapea nombres de fuente (/F1, /F5, ...) -> CMap
+    const fontMap = new Map();
+    const scanFontDict = block => {
+      const fRe = /\/([A-Za-z0-9_+-]+)\s+(\d+)\s+\d+\s+R/g;
+      let fm;
+      while ((fm = fRe.exec(block)) !== null) {
+        const cm = cmapsByObj.get(parseInt(fm[2], 10));
+        if (cm) fontMap.set(fm[1], cm);
+      }
+    };
+    for (const obj of objects.values()) {
+      const inlineF = obj.dict.match(/\/Font\s*<<([\s\S]*?)>>/);
+      if (inlineF) scanFontDict(inlineF[1]);
+      const refF = obj.dict.match(/\/Font\s+(\d+)\s+\d+\s+R/);
+      if (refF) {
+        const fObj = objects.get(parseInt(refF[1], 10));
+        if (fObj) scanFontDict(fObj.dict);
+      }
+    }
+
+    // Recolecta streams de contenido de página
+    const contentIds = [];
+    for (const obj of objects.values()) {
+      if (!/\/Type\s*\/Page\b(?!s)/.test(obj.dict)) continue;
+      const single = obj.dict.match(/\/Contents\s+(\d+)\s+\d+\s+R/);
+      if (single) { contentIds.push(parseInt(single[1], 10)); continue; }
+      const arr = obj.dict.match(/\/Contents\s*\[([\s\S]*?)\]/);
+      if (arr) {
+        for (const r of arr[1].matchAll(/(\d+)\s+\d+\s+R/g)) contentIds.push(parseInt(r[1], 10));
+      }
+    }
+
+    const extracted = [];
+    const seenIds = new Set();
+    const processStream = async id => {
+      if (seenIds.has(id)) return;
+      seenIds.add(id);
+      const txt = await getStreamText(id);
+      if (txt && txt.includes('BT') && txt.includes('ET')) {
+        extracted.push(extractTextFromContentStream(txt, fontMap));
+      }
+    };
+
+    for (const id of contentIds) await processStream(id);
+    if (!extracted.length) {
+      for (const [id, obj] of objects.entries()) {
+        if (!obj.streamBytes) continue;
+        if (/\/Type\s*\/ObjStm\b/.test(obj.dict)) continue;
+        const txt = await getStreamText(id);
+        if (txt && !txt.includes('begincmap') && txt.includes('BT') && txt.includes('ET')) {
+          extracted.push(extractTextFromContentStream(txt, fontMap));
+        }
+      }
+    }
+    return extracted.join('\n');
+  }
+
+  function decodeRefPart(s) {
+    return String(s || '')
+      .replace(/~/g, ' ')
+      .replace(/%3D/gi, '=').replace(/%3B/gi, ';')
+      .replace(/%7C/gi, '|').replace(/%7E/gi, '~')
+      .replace(/%25/gi, '%');
+  }
+
+  function parseScheduleFromPdfText(text) {
+    const cleanText = String(text || '');
+    const missing = [];
+    const adjusted = [];
+
+    // 1) Referencia exacta incrustada por Mi Horario (REF-UPC1|carrera|COD=GRUPO;...|END-UPC1)
+    const refMatch = cleanText.match(/REF-UPC1\|([\s\S]*?)\|END-UPC1/i);
+    if (refMatch) {
+      const compact = refMatch[1].replace(/\s+/g, '');
+      const parts = compact.split('|');
+      const refCareerId = decodeRefPart(parts[0] || '');
+      const pairsRaw = (parts[1] || '').split(';').filter(Boolean);
+      const pairs = [];
+      for (const p of pairsRaw) {
+        const eq = p.indexOf('=');
+        if (eq > 0) pairs.push([decodeRefPart(p.slice(0, eq)), decodeRefPart(p.slice(eq + 1))]);
+      }
+
+      let career = CAREERS.find(c => c.id === refCareerId) || null;
+      if (!career && pairs.length) {
+        career = CAREERS
+          .map(c => ({ c, hits: pairs.filter(([code]) => c.data.courses.some(x => x.code === code)).length }))
+          .sort((a, b) => b.hits - a.hits)[0]?.c || null;
+      }
+      if (career && pairs.length) {
+        const sel = {};
+        for (const [code, gname] of pairs) {
+          const course = career.data.courses.find(x => x.code === code);
+          if (!course) { missing.push(`${code} (${gname})`); continue; }
+          if (course.groups.some(g => g.name === gname)) {
+            sel[code] = gname;
+          } else {
+            const sg = shortGroup(gname).toUpperCase();
+            const byShort = course.groups.filter(g => shortGroup(g.name).toUpperCase() === sg);
+            if (byShort.length === 1) {
+              sel[code] = byShort[0].name;
+              adjusted.push(code);
+            } else {
+              missing.push(`${code} (${shortGroup(gname)})`);
+            }
+          }
+        }
+        return { career, selection: sel, missing, adjusted, mode: 'ref' };
+      }
+    }
+
+    // 2) Respaldo inteligente para PDFs exportados antes de esta función
+    const normPdf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+    const normTxt = normPdf(cleanText);
+    const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    let career = CAREERS.find(c => {
+      const prog = normPdf(c.data.program);
+      const lbl = normPdf(c.label);
+      return (prog && normTxt.includes(prog)) || (lbl && normTxt.includes(lbl));
+    }) || null;
+
+    const extractForCareer = car => {
+      const found = [];
+      for (const course of car.data.courses) {
+        const re = new RegExp(`(?:^|[^A-Z0-9-])(${escRe(course.code)})\\s*(?:[·•\\-]?\\s*)G\\.\\s*([A-Za-z0-9]+)`, 'gi');
+        let m;
+        while ((m = re.exec(cleanText)) !== null) {
+          found.push({ course, sg: m[2].toUpperCase() });
+          break;
+        }
+      }
+      return found;
+    };
+
+    let matches = career ? extractForCareer(career) : [];
+    if (!career || !matches.length) {
+      let best = null;
+      for (const car of CAREERS) {
+        const mList = extractForCareer(car);
+        if (!best || mList.length > best.matches.length) {
+          best = { car, matches: mList };
+        }
+      }
+      if (best && best.matches.length) {
+        career = best.car;
+        matches = best.matches;
+      }
+    }
+
+    if (!career || !matches.length) return null;
+
+    const sel = {};
+    for (const { course, sg } of matches) {
+      const candidates = course.groups.filter(g => shortGroup(g.name).toUpperCase() === sg);
+      if (candidates.length === 1) {
+        sel[course.code] = candidates[0].name;
+      } else if (candidates.length > 1) {
+        // Desempata grupos con mismo número corto usando salón y hora presentes en el PDF
+        let bestG = candidates[0], bestScore = -1;
+        for (const g of candidates) {
+          let score = 0;
+          for (const s of g.sessions) {
+            if (s.room && s.room !== 'NREF' && normTxt.includes(normPdf(s.room))) score += 3;
+            if (s.start && cleanText.includes(s.start)) score += 1;
+          }
+          if (score > bestScore) { bestScore = score; bestG = g; }
+        }
+        sel[course.code] = bestG.name;
+      } else {
+        missing.push(`${course.code} (G.${sg})`);
+      }
+    }
+    return { career, selection: sel, missing, adjusted, mode: 'legacy' };
+  }
+
+  async function importPdfFile(file) {
+    if (!file) return;
+    if (file.type && !file.type.includes('pdf') && !/\.pdf$/i.test(file.name || '')) {
+      showImportToast('err', 'Archivo no compatible', 'Selecciona un archivo .pdf guardado desde Mi Horario UPC.');
+      return;
+    }
+    try {
+      const buf = await file.arrayBuffer();
+      const text = await extractPdfText(buf);
+      const parsed = parseScheduleFromPdfText(text);
+      const count = parsed ? Object.keys(parsed.selection).length : 0;
+
+      if (!parsed || !count) {
+        const missNote = parsed && parsed.missing.length
+          ? `Grupos no encontrados en la oferta actual: ${parsed.missing.join(', ')}`
+          : 'Asegúrate de usar un PDF exportado desde esta página (no una imagen escaneada).';
+        showImportToast('err', 'No se pudieron leer materias del PDF', missNote);
+        return;
+      }
+
+      // Guarda estado previo para poder deshacer en un clic
+      const prevCareerId = currentCareer.id;
+      const prevSelection = { ...selection };
+      const switchedCareer = parsed.career.id !== currentCareer.id;
+
+      if (switchedCareer) {
+        currentCareer = parsed.career;
+        localStorage.setItem(ACTIVE_CAREER_KEY, currentCareer.id);
+        const selEl = document.getElementById('careerSelect');
+        if (selEl) selEl.value = currentCareer.id;
+        loadCareerState();
+      }
+      const prevTargetStoreKey = STORE_KEY;
+      const prevTargetSelection = { ...selection };
+
+      selection = { ...parsed.selection };
+      openCourses = new Set(Object.keys(selection));
+      persist();
+      renderSideFilterControls();
+      renderAll();
+      if (window.matchMedia('(max-width: 860px)').matches) setMobileView('calendar');
+
+      const kind = parsed.missing.length ? 'warn' : 'ok';
+      const title = `✓ ${count} ${count === 1 ? 'materia restaurada' : 'materias restauradas'} · ${parsed.career.shortLabel || parsed.career.label}`;
+      const subParts = [];
+      if (parsed.missing.length) {
+        subParts.push(`No disponibles en la oferta actual: ${parsed.missing.join(', ')}`);
+      } else if (parsed.mode === 'legacy') {
+        subParts.push('Leído desde un PDF anterior (revisa si algún grupo cambió).');
+      } else {
+        subParts.push('Puedes editar, quitar o cambiar grupos libremente.');
+      }
+
+      showImportToast(kind, title, subParts.join(' · '), () => {
+        if (switchedCareer) {
+          if (Object.keys(prevTargetSelection).length) {
+            localStorage.setItem(prevTargetStoreKey, JSON.stringify(prevTargetSelection));
+          } else {
+            localStorage.removeItem(prevTargetStoreKey);
+          }
+          const prevCareer = CAREERS.find(c => c.id === prevCareerId);
+          if (prevCareer) {
+            currentCareer = prevCareer;
+            localStorage.setItem(ACTIVE_CAREER_KEY, currentCareer.id);
+            const selEl = document.getElementById('careerSelect');
+            if (selEl) selEl.value = currentCareer.id;
+            loadCareerState();
+          }
+        }
+        selection = { ...prevSelection };
+        openCourses = new Set(Object.keys(selection));
+        persist();
+        renderSideFilterControls();
+        renderAll();
+      });
+    } catch (err) {
+      showImportToast('err', 'Error al leer el PDF', err && err.message ? err.message : 'Verifica que el archivo no esté dañado.');
+    }
+  }
+
+  const triggerImportPdf = () => {
+    pdfFileInput.value = '';
+    pdfFileInput.click();
+  };
+  document.getElementById('btnImportPdf').onclick = triggerImportPdf;
+  document.getElementById('btnImportMob').onclick = triggerImportPdf;
+  document.getElementById('btnImportEmpty').onclick = triggerImportPdf;
+  pdfFileInput.onchange = e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) importPdfFile(f);
+  };
+
+  // Soporte de arrastrar y soltar PDF en cualquier parte de la ventana
+  let dragDepth = 0;
+  const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  window.addEventListener('dragenter', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth++;
+    pdfDropOverlay.classList.add('show');
+  });
+  window.addEventListener('dragover', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+  });
+  window.addEventListener('dragleave', e => {
+    if (!hasFiles(e)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) pdfDropOverlay.classList.remove('show');
+  });
+  window.addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth = 0;
+    pdfDropOverlay.classList.remove('show');
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) importPdfFile(f);
+  });
 
   // Recarga forzada sin caché conservando los horarios guardados en localStorage
   const btnRefresh = document.getElementById('btnRefresh');
