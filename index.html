@@ -62,6 +62,7 @@
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #2e355e; border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
   ::-webkit-scrollbar-thumb:hover { background: #47528c; background-clip: content-box; }
+  ::-webkit-scrollbar-corner { background: transparent; }
 
   /* ---------- Encabezado ---------- */
   header {
@@ -623,7 +624,7 @@
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    overflow-wrap: break-word;
+    overflow-wrap: normal;
   }
   .block .broom {
     font-size: 9.2px;
@@ -993,6 +994,9 @@
   .res-row > span:last-child { min-width: 0; overflow-wrap: anywhere; }
   .res-row .rp { color: var(--muted); display: block; font-size: 10px; }
 
+  /* ---------- Barra compacta móvil dentro de la vista Horario ---------- */
+  .cal-mobile-bar { display: none; }
+
   /* ---------- Navegación inferior en móvil ---------- */
   #mobileNav { display: none; }
 
@@ -1168,35 +1172,102 @@
 
   /* ---------- Responsive móvil (Android / iPhone — solo pantalla) ---------- */
   @media screen and (max-width: 860px) {
-    :root { --mobile-nav-h: 58px; }
-    header { gap: 8px; padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left)); }
-    .brand { flex: 1 1 auto; }
-    .brand h1 { font-size: 14.5px; }
-    .brand .sub { max-width: 58vw; font-size: 10.5px; }
-    .brand-icon { width: 30px; height: 30px; }
-    .career-switch { flex: 1 1 100%; order: 3; justify-content: space-between; }
-    .career-switch select { font-size: 16px; max-width: none; flex: 1; text-align: right; }
+    :root { --mobile-nav-h: 56px; }
+    header {
+      gap: 7px 8px;
+      padding: calc(7px + env(safe-area-inset-top)) calc(11px + env(safe-area-inset-right)) 8px calc(11px + env(safe-area-inset-left));
+    }
+    .brand { flex: 1 1 auto; gap: 8px; }
+    .brand-icon { width: 28px; height: 28px; border-radius: 8px; }
+    .brand h1 { font-size: 14.5px; gap: 5px; }
+    .brand .sub { display: none; }
+    .period-pill { font-size: 9.5px; padding: 1px 6px; }
+
     header .spacer { display: none; }
     header .stats { display: none; }
-    header .controls { order: 4; width: 100%; justify-content: space-between; }
-    header .controls .auto-btn { display: none; } /* vive en la barra inferior en móvil */
-    .controls button { flex: 1; min-height: 36px; font-size: 12px; padding: 6px 8px; }
-    .controls button.icon-btn { flex: 0 0 38px; padding: 6px; }
-    .controls .seg { flex: 1.2; }
-    .controls .seg button { flex: 1; padding: 5px 6px; font-size: 11.5px; }
+    header .controls {
+      order: 2;
+      flex: 0 0 auto;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+    header .controls .auto-btn,
+    header .controls .seg,
+    header .controls .danger-btn { display: none; }
+    header .controls button {
+      min-height: 32px;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    header .controls button.icon-btn { flex: 0 0 32px; padding: 4px; }
+
+    .career-switch {
+      order: 3;
+      flex: 1 1 100%;
+      padding: 2px 10px;
+      border-radius: 9px;
+    }
+    .career-switch label { display: none; }
+    .career-switch select {
+      font-size: 15px;
+      max-width: none;
+      width: 100%;
+      text-align: left;
+      padding: 5px 0;
+    }
+
+    #conflictBar { padding: 5px 11px; font-size: 11.5px; line-height: 1.3; }
 
     /* Evita zoom automático de iOS Safari en inputs/selects */
     .search-wrap input, .mini-search, .af-row select { font-size: 16px; }
 
     main { position: relative; }
     aside { width: 100%; min-width: 0; border-right: none; display: none; }
-    #calWrap { width: 100%; padding: 10px 10px 16px; display: none; }
+    .sidebar-top { padding: 8px 10px 7px; gap: 6px; }
+    .search-wrap input { padding: 7px 10px 7px 32px; border-radius: 10px; }
+    .filter-tab { padding: 5px 5px; font-size: 11px; }
+    .filter-toggle { padding: 5px 8px; font-size: 11px; }
+
+    #calWrap { width: 100%; padding: 8px 10px 14px; gap: 8px; display: none; }
     body[data-mobile-view="courses"] aside { display: flex; }
     body[data-mobile-view="calendar"] #calWrap { display: flex; }
 
-    #calendar { grid-template-columns: 44px repeat(var(--ndays, 6), minmax(98px, 1fr)); min-width: 632px; }
-    .course-head { padding: 11px 12px; }
-    .group { padding: 10px 10px; }
+    .cal-mobile-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      flex-wrap: wrap;
+    }
+    .cal-mobile-bar.has-items { display: flex; }
+    .cal-mobile-bar .mob-stats {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+      flex: 1;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .cal-mobile-bar .mob-stats b { color: var(--text); }
+    .cal-mobile-bar .mob-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+    }
+    .cal-mobile-bar button { min-height: 28px; padding: 3px 8px; font-size: 11px; border-radius: 7px; }
+    .cal-mobile-bar .seg button { padding: 3px 7px; font-size: 10.5px; }
+
+    .cal-card { flex-shrink: 0; overflow-x: auto; overflow-y: visible; }
+    #calendar { grid-template-columns: 42px repeat(var(--ndays, 6), minmax(112px, 1fr)); min-width: 714px; }
+    .course-head { padding: 10px 11px; }
+    .group { padding: 9px 10px; }
 
     #mobileNav {
       display: grid;
@@ -1499,6 +1570,16 @@
   </aside>
 
   <div id="calWrap">
+    <div class="cal-mobile-bar no-print" id="calMobileBar">
+      <div class="mob-stats" id="statsMobile"></div>
+      <div class="mob-actions">
+        <div class="seg" title="Densidad de la grilla">
+          <button id="btnCompactMob" type="button" class="active">Comp.</button>
+          <button id="btnNormalMob" type="button">Norm.</button>
+        </div>
+        <button class="danger-btn" id="btnClearMob" type="button">Limpiar</button>
+      </div>
+    </div>
     <div id="emptyMsg">
       <div class="empty-icon">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2430,11 +2511,20 @@
       : '';
     document.getElementById('stats').innerHTML = html;
     document.getElementById('statsPrint').innerHTML = html;
+    const mobStats = document.getElementById('statsMobile');
+    mobStats.innerHTML = nCourses
+      ? `<span><b>${nCourses}</b> mat.</span>` +
+        (credLabel ? `<span>· <b>${credLabel}</b> créd.</span>` : '') +
+        `<span>· <b>${hours % 1 ? hours.toFixed(1) : hours}</b> h</span>`
+      : '';
+    document.getElementById('calMobileBar').classList.toggle('has-items', nCourses > 0);
   }
 
   function syncDensityButtons() {
     document.getElementById('btnCompact').classList.toggle('active', density === 'compact');
     document.getElementById('btnNormal').classList.toggle('active', density === 'normal');
+    document.getElementById('btnCompactMob').classList.toggle('active', density === 'compact');
+    document.getElementById('btnNormalMob').classList.toggle('active', density === 'normal');
   }
 
   function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(selection)); }
@@ -3059,6 +3149,8 @@
     syncDensityButtons();
     renderCalendar();
   };
+  document.getElementById('btnCompactMob').onclick = document.getElementById('btnCompact').onclick;
+  document.getElementById('btnNormalMob').onclick = document.getElementById('btnNormal').onclick;
 
   window.addEventListener('beforeprint', () => { isPrinting = true; renderCalendar(); });
   window.addEventListener('afterprint', () => { isPrinting = false; renderCalendar(); });
@@ -3078,6 +3170,7 @@
       renderAll();
     }
   };
+  document.getElementById('btnClearMob').onclick = document.getElementById('btnClear').onclick;
 
   // Recarga forzada sin caché conservando los horarios guardados en localStorage
   const btnRefresh = document.getElementById('btnRefresh');
